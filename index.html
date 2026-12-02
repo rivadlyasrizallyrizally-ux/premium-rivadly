@@ -438,13 +438,29 @@
                 </div>
 
                 <!-- Upload Area -->
-                <div id="enhancer-dropzone" onclick="document.getElementById('enhancer-file-input').click()" class="border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-2xl p-8 text-center cursor-pointer transition-all bg-slate-900/40">
-                    <input type="file" id="enhancer-file-input" accept="image/*" class="hidden" onchange="handleEnhancerUpload(event)">
-                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center mx-auto mb-4">
-                        <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+                <div id="enhancer-dropzone" ondragover="handleEnhancerDragOver(event)" ondragleave="handleEnhancerDragLeave(event)" ondrop="handleEnhancerDrop(event)" onclick="triggerEnhancerFileSelect(event)" class="border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all bg-slate-900/40 relative overflow-hidden">
+                    <input type="file" id="enhancer-file-input" accept="image/jpeg,image/png,image/webp,image/*" class="hidden" onchange="handleEnhancerUpload(event)">
+                    
+                    <!-- Placeholder sebelum foto dipilih -->
+                    <div id="enhancer-upload-placeholder" class="space-y-2">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-white font-semibold">Klik atau seret foto ke sini untuk mengunggah</p>
+                        <p class="text-slate-400 text-xs">Mendukung format JPG, PNG, WEBP dari galeri HP maupun komputer</p>
                     </div>
-                    <p class="text-white font-semibold">Klik untuk mengunggah foto Anda</p>
-                    <p class="text-slate-400 text-xs mt-1">Mendukung format JPG, PNG, WEBP (Maks. 10MB)</p>
+
+                    <!-- Preview foto yang baru dipilih sebelum diproses -->
+                    <div id="enhancer-selected-preview" class="hidden space-y-3">
+                        <div class="relative max-h-60 mx-auto w-fit rounded-xl overflow-hidden border border-indigo-500/40 shadow-lg bg-slate-950">
+                            <img id="enhancer-preview-thumb" src="" alt="Preview Foto Dipilih" class="max-h-60 w-auto object-contain mx-auto">
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+                            <span id="enhancer-file-name" class="text-emerald-300 font-medium truncate max-w-[220px]">foto.jpg</span>
+                            <span class="text-slate-500">•</span>
+                            <span class="text-indigo-300 underline hover:text-indigo-200">Klik untuk ganti foto lain</span>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Pilihan Resolusi -->
@@ -1249,6 +1265,36 @@ Balas HANYA dengan format JSON valid persis seperti ini tanpa markdown:
         // ====================================================================
         // LOGIKA TOOL 1: AI PHOTO ENHANCER (1080p GRATIS, 2K & 4K VIP)
         // ====================================================================
+        function triggerEnhancerFileSelect(event) {
+            const input = document.getElementById('enhancer-file-input');
+            if (input) {
+                input.value = ''; // Reset agar file yang sama tetap bisa dipilih ulang
+                input.click();
+            }
+        }
+
+        function handleEnhancerDragOver(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            document.getElementById('enhancer-dropzone').classList.add('border-indigo-500', 'bg-indigo-500/10');
+        }
+
+        function handleEnhancerDragLeave(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            document.getElementById('enhancer-dropzone').classList.remove('border-indigo-500', 'bg-indigo-500/10');
+        }
+
+        function handleEnhancerDrop(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            document.getElementById('enhancer-dropzone').classList.remove('border-indigo-500', 'bg-indigo-500/10');
+            const files = event.dataTransfer?.files;
+            if (files && files.length > 0) {
+                processSelectedEnhancerFile(files[0]);
+            }
+        }
+
         function selectResolution(res) {
             if ((res === '2K' || res === '4K') && !appState.isPremium) {
                 showToast(
@@ -1273,17 +1319,64 @@ Balas HANYA dengan format JSON valid persis seperti ini tanpa markdown:
         }
 
         function handleEnhancerUpload(event) {
-            const file = event.target.files[0];
+            const file = event.target?.files?.[0];
             if (!file) return;
+            processSelectedEnhancerFile(file);
+        }
 
-            appState.enhancerMime = file.type || 'image/png';
+        function processSelectedEnhancerFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Format Tidak Didukung', 'Harap pilih file gambar (JPG, PNG, atau WEBP).', 'error');
+                return;
+            }
+
             const reader = new FileReader();
             reader.onload = function(e) {
-                const fullDataUrl = e.target.result;
-                appState.enhancerBase64 = fullDataUrl.split(',')[1];
-                document.getElementById('enhancer-before-img').src = fullDataUrl;
-                document.getElementById('enhancer-result-area').classList.add('hidden');
-                showToast('Foto Siap Diproses', 'Foto berhasil dimuat. Klik tombol proses di bawah untuk menjernihkan foto.', 'info');
+                const img = new Image();
+                img.onload = function() {
+                    // Normalisasi & optimasi ukuran gambar via Canvas agar kompatibel 100% dengan AI API (tanpa error ukuran/format)
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 1536;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const normalizedDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+                    appState.enhancerMime = 'image/jpeg';
+                    appState.enhancerBase64 = normalizedDataUrl.split(',')[1];
+
+                    // Tampilkan preview langsung di area upload & before preview
+                    document.getElementById('enhancer-preview-thumb').src = normalizedDataUrl;
+                    document.getElementById('enhancer-file-name').textContent = file.name || 'Foto Terpilih';
+                    document.getElementById('enhancer-upload-placeholder').classList.add('hidden');
+                    document.getElementById('enhancer-selected-preview').classList.remove('hidden');
+
+                    document.getElementById('enhancer-before-img').src = normalizedDataUrl;
+                    document.getElementById('enhancer-result-area').classList.add('hidden');
+
+                    showToast('Foto Berhasil Dipilih', 'Silakan pilih resolusi (1080p/2K/4K) lalu klik Proses.', 'success');
+                };
+                img.onerror = function() {
+                    showToast('Gagal Membaca Foto', 'File gambar rusak atau tidak didukung. Silakan pilih foto lain.', 'error');
+                };
+                img.src = e.target.result;
+            };
+            reader.onerror = function() {
+                showToast('Gagal Mengunggah', 'Terjadi kesalahan saat membaca file dari perangkat.', 'error');
             };
             reader.readAsDataURL(file);
         }
@@ -1308,7 +1401,7 @@ Balas HANYA dengan format JSON valid persis seperti ini tanpa markdown:
             loading.classList.remove('hidden');
             resultArea.classList.add('hidden');
 
-            const promptEnhance = `Enhance and upscale this image to crystal-clear ${appState.selectedResolution} ultra-high definition quality. Remove blur, noise, compression artifacts, and pixelation while preserving exact facial features, colors, and original composition. Make textures crisp, sharp, and studio-quality.`;
+            const promptEnhance = `Restore and upscale this photo to ultra-sharp ${appState.selectedResolution} high-definition resolution. Remove blur, grain, and noise while keeping the exact same subject, face, expression, clothing, and background details intact. Deliver crisp, natural, studio-clarity photography.`;
 
             try {
                 const payload = {
@@ -1325,7 +1418,7 @@ Balas HANYA dengan format JSON valid persis seperti ini tanpa markdown:
                         ]
                     }],
                     generationConfig: {
-                        responseModalities: ['TEXT', 'IMAGE']
+                        responseModalities: ['IMAGE']
                     }
                 };
 
@@ -1338,11 +1431,15 @@ Balas HANYA dengan format JSON valid persis seperti ini tanpa markdown:
                     }
                 );
 
+                if (!response.ok) {
+                    throw new Error(`HTTP error ${response.status}`);
+                }
+
                 const result = await response.json();
                 const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
 
                 if (part && part.inlineData) {
-                    const enhancedUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+                    const enhancedUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
                     document.getElementById('enhancer-after-img').src = enhancedUrl;
                     document.getElementById('enhancer-after-label').textContent = `Hasil AI Enhanced (${appState.selectedResolution})`;
                     
@@ -1353,10 +1450,10 @@ Balas HANYA dengan format JSON valid persis seperti ini tanpa markdown:
                     resultArea.classList.remove('hidden');
                     showToast('Berhasil Dijernihkan!', `Foto berhasil ditingkatkan ke kualitas ${appState.selectedResolution}.`, 'success');
                 } else {
-                    throw new Error('Gagal merender gambar');
+                    throw new Error('Tidak ada data gambar pada respons AI');
                 }
             } catch (err) {
-                showToast('Terjadi Kesalahan', 'Gagal memproses gambar. Silakan coba lagi dengan foto lain.', 'error');
+                showToast('Gagal Memproses Foto', 'Server AI sedang sibuk atau foto tidak dapat diproses. Silakan coba klik proses sekali lagi.', 'error');
             } finally {
                 btn.disabled = false;
                 loading.classList.add('hidden');
