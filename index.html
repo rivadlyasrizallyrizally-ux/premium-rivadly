@@ -1,147 +1,151 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rivadly — Creative & AI Tools Hub</title>
+    <title>NEXUS AI — Platform Tools AI & Utilitas</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        :root {
-            --bg-dark: #07070c;
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'gradient-xy': 'gradient-xy 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'gradient-xy': {
+                            '0%, 100%': {
+                                'background-size': '400% 400%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
         }
+    </script>
+
+    <style>
+        /* Latar Belakang Warna Bergerak (Animated Gradient Mesh) */
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark);
+            background-color: #06080f;
             color: #f8fafc;
             overflow-x: hidden;
-            margin: 0;
-            padding: 0;
-        }
-        h1, h2, h3, .font-display {
-            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
-        /* Animated Dark Aurora / Mesh Gradient Background */
-        .aurora-bg {
+        .animated-bg {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             z-index: -1;
-            overflow: hidden;
-            background: radial-gradient(circle at 50% 50%, #0d0d18 0%, #050508 100%);
-        }
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(95px);
-            opacity: 0.45;
-            animation: floatBlob 18s infinite alternate ease-in-out;
-            will-change: transform;
-        }
-        .blob-1 {
-            width: 45vw;
-            height: 45vw;
-            min-width: 300px;
-            min-height: 300px;
-            background: linear-gradient(135deg, #4f46e5, #9333ea);
-            top: -10%;
-            left: -10%;
-            animation-duration: 20s;
-        }
-        .blob-2 {
-            width: 40vw;
-            height: 40vw;
-            min-width: 280px;
-            min-height: 280px;
-            background: linear-gradient(135deg, #06b6d4, #2563eb);
-            bottom: -15%;
-            right: -10%;
-            animation-duration: 24s;
-            animation-delay: -5s;
-        }
-        .blob-3 {
-            width: 35vw;
-            height: 35vw;
-            min-width: 250px;
-            min-height: 250px;
-            background: linear-gradient(135deg, #ec4899, #8b5cf6);
-            top: 40%;
-            left: 35%;
-            opacity: 0.28;
-            animation-duration: 22s;
-            animation-delay: -10s;
-        }
-        @keyframes floatBlob {
-            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-            50% { transform: translate(6%, 8%) scale(1.12) rotate(12deg); }
-            100% { transform: translate(-5%, -4%) scale(0.95) rotate(-8deg); }
-        }
-
-        /* Subtle Noise Overlay for Texture */
-        .noise-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            opacity: 0.03;
-            pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
-
-        /* Glassmorphism Cards & Glowing Borders */
-        .glass-card {
-            background: rgba(18, 19, 31, 0.65);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-        .glass-card-hover {
-            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .glass-card-hover:hover {
-            transform: translateY(-6px);
-            border-color: rgba(139, 92, 246, 0.5);
-            box-shadow: 0 25px 60px rgba(124, 58, 237, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        /* Glowing Button */
-        .btn-glow {
-            background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            background: radial-gradient(circle at 15% 50%, rgba(79, 70, 229, 0.18), transparent 40%),
+                        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.14), transparent 40%),
+                        radial-gradient(circle at 50% 80%, rgba(139, 92, 246, 0.18), transparent 45%),
+                        linear-gradient(125deg, #05070e 0%, #0d1122 50%, #070a14 100%);
             background-size: 200% 200%;
-            animation: gradientShift 5s ease infinite;
-            box-shadow: 0 0 25px rgba(168, 85, 247, 0.45);
-            transition: all 0.3s ease;
+            animation: gradientMove 12s ease-in-out infinite alternate;
         }
-        .btn-glow:hover {
-            box-shadow: 0 0 38px rgba(168, 85, 247, 0.75);
-            transform: translateY(-2px) scale(1.02);
+
+        .orb-1, .orb-2, .orb-3 {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.45;
+            pointer-events: none;
         }
-        .btn-glow:active {
-            transform: scale(0.98);
+
+        .orb-1 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            top: -50px;
+            left: -50px;
+            animation: moveOrb1 18s infinite alternate ease-in-out;
         }
-        @keyframes gradientShift {
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #0ea5e9, #10b981);
+            bottom: -100px;
+            right: -50px;
+            animation: moveOrb2 22s infinite alternate ease-in-out;
+        }
+
+        .orb-3 {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, #db2777, #9333ea);
+            top: 40%;
+            left: 45%;
+            animation: moveOrb3 15s infinite alternate ease-in-out;
+        }
+
+        @keyframes gradientMove {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        /* Smooth Page Transitions */
-        .page-view {
-            display: none;
-            opacity: 0;
-            transform: translateY(22px) scale(0.985);
-            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        @keyframes moveOrb1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(120px, 150px) scale(1.2); }
         }
-        .page-view.active {
-            display: flex;
+
+        @keyframes moveOrb2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-150px, -120px) scale(1.15); }
         }
-        .page-view.visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
+
+        @keyframes moveOrb3 {
+            0% { transform: translate(0, 0) scale(0.9); }
+            100% { transform: translate(-100px, 80px) scale(1.1); }
+        }
+
+        /* Glassmorphism Styles */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-4px);
+            background: rgba(24, 33, 54, 0.7);
+            border-color: rgba(129, 140, 248, 0.35);
+            box-shadow: 0 20px 40px -15px rgba(79, 70, 229, 0.3);
         }
 
         /* Custom Scrollbar */
@@ -149,1275 +153,1364 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #090910;
+            background: #090d16;
         }
         ::-webkit-scrollbar-thumb {
-            background: #2e2e48;
-            border-radius: 99px;
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5;
+        }
+
+        /* Loader */
+        .loader-ring {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+        }
+        .loader-ring:after {
+            content: " ";
+            display: block;
+            width: 32px;
+            height: 32px;
+            margin: 4px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            border-color: #818cf8 transparent #34d399 transparent;
+            animation: loader-ring 1.2s linear infinite;
+        }
+        @keyframes loader-ring {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-purple-500/30 selection:text-purple-200">
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
 
-    <!-- Animated Dark Aurora Background -->
-    <div class="aurora-bg">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
-    <div class="noise-overlay"></div>
+    <!-- Background Animasi Warna Bergerak -->
+    <div class="animated-bg"></div>
+    <div class="orb-1"></div>
+    <div class="orb-2"></div>
+    <div class="orb-3"></div>
 
-    <!-- Top Navigation Bar -->
-    <header class="w-full px-4 sm:px-8 py-4 flex items-center justify-between z-20">
-        <button onclick="navigateTo('page-home')" class="flex items-center gap-2.5 group focus:outline-none">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:scale-105 transition-transform">
-                <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+    <!-- Custom Toast / Message Box (Pengganti alert) -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Navbar (Muncul setelah masuk dari halaman Welcome) -->
+    <header id="main-navbar" class="hidden sticky top-0 z-40 glass-card border-b border-white/10 px-4 sm:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('dashboard')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-emerald-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-200 to-emerald-200">NEXUS AI</span>
+                    <span class="block text-[10px] text-slate-400 uppercase tracking-widest">Creative Suite</span>
+                </div>
             </div>
-            <span class="font-display font-extrabold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-purple-100 to-indigo-300">
-                RIVADLY
-            </span>
-        </button>
 
-        <div class="flex items-center gap-2 sm:gap-3">
-            <!-- Donate Quick Button -->
-            <button onclick="openPremiumModal('donate')" class="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 bg-pink-500/10 border border-pink-400/30 hover:border-pink-400/60 text-pink-300 transition-all">
-                <i data-lucide="heart" class="w-3.5 h-3.5 text-pink-400"></i>
-                <span class="hidden sm:inline">Donate</span>
-            </button>
-            <!-- Premium Status Badge -->
-            <button onclick="openPremiumModal('subscribe')" id="nav-premium-badge" class="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 bg-white/5 border border-white/10 hover:border-amber-400/50 text-slate-300 transition-all">
-                <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-400"></i>
-                <span id="premium-status-text">Free Plan</span>
-            </button>
+            <div class="flex items-center gap-3">
+                <!-- Status Langganan Badge -->
+                <div id="premium-status-badge" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 border border-slate-700 text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-slate-400" id="status-dot"></span>
+                    <span id="status-text">Akun Gratis</span>
+                </div>
+
+                <!-- Tombol Upgrade / Perpanjang -->
+                <button onclick="openPricingModal()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white shadow-lg shadow-amber-500/25 transition-all active:scale-95">
+                    <i data-lucide="crown" class="w-4 h-4"></i>
+                    <span id="nav-upgrade-btn">Upgrade VIP</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- MAIN CONTENT CONTAINER (3 PAGES) -->
-    <main class="flex-grow flex items-center justify-center px-4 sm:px-6 py-6 z-10 w-full max-w-6xl mx-auto">
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 flex flex-col">
 
-        <!-- ========================================================= -->
-        <!-- HALAMAN 1: HOME / WELCOME                                 -->
-        <!-- ========================================================= -->
-        <section id="page-home" class="page-view active visible flex-col items-center text-center max-w-3xl mx-auto py-8">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs sm:text-sm text-purple-200 mb-6 shadow-inner">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>All-in-One Creative & AI Utility Platform</span>
+        <!-- ============================================================== -->
+        <!-- HALAMAN 1: WELCOME TO WEBSITE TOOLS AI                         -->
+        <!-- ============================================================== -->
+        <section id="page-welcome" class="flex-1 flex flex-col items-center justify-center px-4 py-12 text-center relative">
+            <div class="max-w-3xl mx-auto space-y-8 animate-fade-in">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-indigo-500/30 text-indigo-300 text-xs sm:text-sm font-medium animate-float">
+                    <i data-lucide="cpu" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Next-Gen Artificial Intelligence Platform</span>
+                </div>
+
+                <!-- Hero Heading -->
+                <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-tight">
+                    <span class="block text-white">Welcome to</span>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400">
+                        Website Tools AI
+                    </span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed font-light">
+                    Tingkatkan kualitas foto hingga resolusi <span class="text-white font-medium">4K Ultra HD</span>, unduh video TikTok tanpa watermark secara instan, dan ciptakan karya seni visual menakjubkan hanya dari teks prompt AI.
+                </p>
+
+                <!-- Feature Highlights Pills -->
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <span class="px-3.5 py-1.5 rounded-xl glass-card text-xs text-slate-300 flex items-center gap-1.5">
+                        <i data-lucide="image-plus" class="w-3.5 h-3.5 text-indigo-400"></i> HD / 2K / 4K Upscaler
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-xl glass-card text-xs text-slate-300 flex items-center gap-1.5">
+                        <i data-lucide="download-cloud" class="w-3.5 h-3.5 text-emerald-400"></i> TikTok No-Watermark
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-xl glass-card text-xs text-slate-300 flex items-center gap-1.5">
+                        <i data-lucide="wand-2" class="w-3.5 h-3.5 text-purple-400"></i> AI Image Generator
+                    </span>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="pt-6">
+                    <button onclick="enterApp()" class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 text-base sm:text-lg font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-emerald-600 rounded-2xl shadow-2xl shadow-indigo-500/40 hover:shadow-indigo-500/60 transition-all duration-300 hover:scale-105 active:scale-95">
+                        <span>Mulai Jelajahi Tools AI</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- HALAMAN 2: PILIHAN TOOLS YANG BISA DIGUNAKAN                   -->
+        <!-- ============================================================== -->
+        <section id="page-dashboard" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-8 py-10 space-y-10">
+            <!-- Header Dashboard -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">Pilih Tools AI Favoritmu</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">Gunakan teknologi kecerdasan buatan untuk mempermudah pekerjaan kreatif Anda.</p>
+                </div>
+                <div id="expiry-info-banner" class="hidden px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                    <span id="expiry-text">Akses VIP Aktif</span>
+                </div>
             </div>
 
-            <h1 class="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl tracking-tight leading-[1.1] mb-6">
-                Welcome di Web <br>
-                <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 drop-shadow-[0_0_28px_rgba(168,85,247,0.45)]">
-                    Rivadly
-                </span>
-            </h1>
+            <!-- Grid 3 Tools Utama -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                
+                <!-- TOOL 1: PEMBUAT FOTO MENJADI HD 1080, 2K, 4K -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-bl-full -z-10 group-hover:bg-indigo-500/20 transition-colors"></div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                                1080p Gratis • 2K/4K VIP
+                            </span>
+                        </div>
 
-            <p class="text-slate-300/90 text-base sm:text-lg md:text-xl max-w-xl leading-relaxed mb-10">
-                Tingkatkan resolusi foto hingga kualitas 8K Ultra HD, temukan link preset Alight Motion dari TikTok secara instan, dan unduh video TikTok tanpa watermark.
-            </p>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">AI Photo Enhancer HD</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Ubah foto buram atau resolusi rendah menjadi jernih dan tajam. Tersedia mode <strong>1080p (Gratis)</strong> serta <strong>2K & 4K Ultra HD (Premium)</strong>.
+                        </p>
+                    </div>
 
-            <button onclick="navigateTo('page-tools')" class="btn-glow px-8 py-4 rounded-2xl font-display font-bold text-base sm:text-lg text-white flex items-center gap-3 cursor-pointer">
-                <span>Lanjutkan</span>
-                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    <button onclick="openTool('enhancer')" class="w-full py-3.5 px-4 rounded-xl font-semibold text-sm bg-white/10 hover:bg-indigo-600 text-white border border-white/10 hover:border-indigo-500 transition-all flex items-center justify-center gap-2">
+                        <span>Buka Photo Enhancer</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- TOOL 2: UNDUH VIDEO TIKTOK (SSSTIKTOK STYLE) -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-bl-full -z-10 group-hover:bg-emerald-500/20 transition-colors"></div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="video" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                Gratis • Tanpa Watermark
+                            </span>
+                        </div>
+
+                        <h3 class="font-display text-xl font-bold text-white mb-2">TikTok Video Downloader</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Salin tautan video TikTok dan unduh video berkualitas HD tanpa watermark maupun ekstrak audio MP3 dengan cepat seperti SSSTikTok.
+                        </p>
+                    </div>
+
+                    <button onclick="openTool('tiktok')" class="w-full py-3.5 px-4 rounded-xl font-semibold text-sm bg-white/10 hover:bg-emerald-600 text-white border border-white/10 hover:border-emerald-500 transition-all flex items-center justify-center gap-2">
+                        <span>Buka TikTok Downloader</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- TOOL 3: AI PEMBUAT FOTO SESUAI PROMPT (PREMIUM) -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-bl-full -z-10 group-hover:bg-amber-500/20 transition-colors"></div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                                <i data-lucide="wand-2" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1">
+                                <i data-lucide="crown" class="w-3 h-3"></i> Fitur Premium
+                            </span>
+                        </div>
+
+                        <h3 class="font-display text-xl font-bold text-white mb-2">AI Image Generator</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Ciptakan gambar realistis, ilustrasi 3D, anime, atau desain profesional cukup dengan mengetikkan deskripsi (prompt) keinginan Anda.
+                        </p>
+                    </div>
+
+                    <button onclick="openTool('generator')" class="w-full py-3.5 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-purple-600/80 to-indigo-600/80 hover:from-purple-600 hover:to-indigo-600 text-white border border-purple-400/30 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="lock" id="gen-lock-icon" class="w-4 h-4 text-amber-300"></i>
+                        <span>Buka AI Image Generator</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Paket Berlangganan Section (Preview) -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 mt-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Akses Tanpa Batas</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">Paket Langganan VIP Premium</h3>
+                    </div>
+                    <button onclick="openPricingModal()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-all self-start sm:self-auto">
+                        Pilih Paket Sekarang
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div onclick="selectPlanAndPay('1 Minggu', 10000, 7)" class="cursor-pointer p-4 rounded-2xl bg-slate-900/70 border border-white/10 hover:border-amber-400/50 transition-all">
+                        <div class="text-xs text-slate-400">Paket Hemat</div>
+                        <div class="font-display text-lg font-bold text-white mt-1">1 Minggu</div>
+                        <div class="text-xl font-extrabold text-amber-400 mt-2">Rp 10.000</div>
+                        <div class="text-[11px] text-slate-400 mt-2">Akses 2K/4K & AI Generator</div>
+                    </div>
+                    <div onclick="selectPlanAndPay('2 Minggu', 20000, 14)" class="cursor-pointer p-4 rounded-2xl bg-slate-900/70 border border-white/10 hover:border-amber-400/50 transition-all">
+                        <div class="text-xs text-slate-400">Paket Populer</div>
+                        <div class="font-display text-lg font-bold text-white mt-1">2 Minggu</div>
+                        <div class="text-xl font-extrabold text-amber-400 mt-2">Rp 20.000</div>
+                        <div class="text-[11px] text-slate-400 mt-2">Akses 2K/4K & AI Generator</div>
+                    </div>
+                    <div onclick="selectPlanAndPay('1 Bulan', 30000, 30)" class="cursor-pointer p-4 rounded-2xl bg-gradient-to-b from-indigo-950/80 to-slate-900/80 border border-indigo-500/40 hover:border-amber-400 transition-all relative">
+                        <span class="absolute -top-2.5 right-3 px-2 py-0.5 bg-indigo-500 text-white text-[10px] font-bold rounded-full">TERLARIS</span>
+                        <div class="text-xs text-indigo-300">Paket Kreator</div>
+                        <div class="font-display text-lg font-bold text-white mt-1">1 Bulan</div>
+                        <div class="text-xl font-extrabold text-emerald-400 mt-2">Rp 30.000</div>
+                        <div class="text-[11px] text-slate-300 mt-2">Full Fitur VIP 30 Hari</div>
+                    </div>
+                    <div onclick="selectPlanAndPay('1 Tahun', 50000, 365)" class="cursor-pointer p-4 rounded-2xl bg-gradient-to-b from-amber-950/50 to-slate-900/80 border border-amber-500/40 hover:border-amber-400 transition-all relative">
+                        <span class="absolute -top-2.5 right-3 px-2 py-0.5 bg-amber-500 text-slate-950 text-[10px] font-bold rounded-full">SUPER HEMAT</span>
+                        <div class="text-xs text-amber-300">Paket Sultan</div>
+                        <div class="font-display text-lg font-bold text-white mt-1">1 Tahun</div>
+                        <div class="text-xl font-extrabold text-amber-400 mt-2">Rp 50.000</div>
+                        <div class="text-[11px] text-slate-300 mt-2">Full Fitur VIP 365 Hari</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- HALAMAN TOOL 1: AI PHOTO ENHANCER (1080p, 2K, 4K)              -->
+        <!-- ============================================================== -->
+        <section id="tool-enhancer" class="hidden max-w-5xl w-full mx-auto px-4 sm:px-8 py-8 space-y-6">
+            <button onclick="navigateTo('dashboard')" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Daftar Tools
             </button>
 
-            <!-- Mini Feature Highlights -->
-            <div class="grid grid-cols-3 gap-3 sm:gap-6 mt-14 w-full max-w-lg text-xs sm:text-sm text-slate-400">
-                <div class="flex flex-col items-center gap-1.5">
-                    <div class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-400/20 flex items-center justify-center text-indigo-300">
-                        <i data-lucide="image-plus" class="w-4 h-4"></i>
-                    </div>
-                    <span>HD s/d 8K</span>
-                </div>
-                <div class="flex flex-col items-center gap-1.5">
-                    <div class="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-400/20 flex items-center justify-center text-purple-300">
-                        <i data-lucide="wand-2" class="w-4 h-4"></i>
-                    </div>
-                    <span>AM Preset Finder</span>
-                </div>
-                <div class="flex flex-col items-center gap-1.5">
-                    <div class="w-9 h-9 rounded-xl bg-pink-500/15 border border-pink-400/20 flex items-center justify-center text-pink-300">
-                        <i data-lucide="download-cloud" class="w-4 h-4"></i>
-                    </div>
-                    <span>TikTok No WM</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- HALAMAN 2: PILIHAN TOOLS YANG TERSEDIA                    -->
-        <!-- ========================================================= -->
-        <section id="page-tools" class="page-view flex-col items-center w-full py-4">
-            <div class="w-full flex items-center justify-between mb-6">
-                <button onclick="navigateTo('page-home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-slate-300 transition-all">
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                    <span>Kembali</span>
-                </button>
-                <span class="text-xs uppercase tracking-widest text-purple-300/80 font-semibold">Langkah 2 / 3</span>
-            </div>
-
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl mb-3 bg-clip-text text-transparent bg-gradient-to-r from-white via-purple-100 to-indigo-200">
-                    Pilih Tools yang Tersedia
-                </h2>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    Klik tombol <span class="text-purple-300 font-semibold">Lanjutkan</span> pada alat yang ingin Anda gunakan sekarang.
-                </p>
-            </div>
-
-            <!-- 3 Tools Cards Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
-
-                <!-- Card 1: Generate Photo HD -->
-                <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group">
-                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-indigo-500/20 rounded-full blur-2xl group-hover:bg-indigo-500/30 transition-all"></div>
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
                     <div>
-                        <div class="w-13 h-13 w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 mb-5">
-                            <i data-lucide="sparkles" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <div class="flex items-center gap-2 mb-2">
-                            <h3 class="font-display font-bold text-xl text-white">Generate Photo HD</h3>
-                        </div>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
-                            Ubah foto buram menjadi tajam & jernih. Tersedia pilihan 720p, 1080p gratis, serta 2K, 4K, dan 8K untuk pengguna Premium.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 border border-white/10">720p</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 border border-white/10">1080p</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-xs text-amber-300 border border-amber-400/30">2K • 4K • 8K</span>
-                        </div>
-                    </div>
-                    <button onclick="openToolWorkspace('hd-photo')" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition-all cursor-pointer">
-                        <span>Lanjutkan</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </div>
-
-                <!-- Card 2: Cari Preset Alight Motion -->
-                <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group">
-                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-cyan-500/20 rounded-full blur-2xl group-hover:bg-cyan-500/30 transition-all"></div>
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/30 mb-5">
-                            <i data-lucide="layers" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-xl text-white mb-2">Cari Preset Alight Motion</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
-                            Tempel link video TikTok yang disalin untuk mengekstrak & memverifikasi tautan preset Alight Motion resmi secara otomatis.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-xs text-cyan-300 border border-cyan-400/20">alight.page.link</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-xs text-cyan-300 border border-cyan-400/20">alight.to</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 border border-white/10">+4 Domain</span>
-                        </div>
-                    </div>
-                    <button onclick="openToolWorkspace('am-preset')" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-600/25 transition-all cursor-pointer">
-                        <span>Lanjutkan</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </div>
-
-                <!-- Card 3: Unduh Video TikTok -->
-                <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group">
-                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-pink-500/20 rounded-full blur-2xl group-hover:bg-pink-500/30 transition-all"></div>
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center shadow-lg shadow-pink-500/30 mb-5">
-                            <i data-lucide="video" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-xl text-white mb-2">Unduh Video TikTok</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
-                            Simpan video TikTok favoritmu dalam kualitas jernih tanpa tanda air (No Watermark) maupun format audio MP3.
-                        </p>
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="px-2.5 py-1 rounded-lg bg-pink-500/10 text-xs text-pink-300 border border-pink-400/20">MP4 HD</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 border border-white/10">No Watermark</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 border border-white/10">Audio MP3</span>
-                        </div>
-                    </div>
-                    <button onclick="openToolWorkspace('tt-downloader')" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-600/25 transition-all cursor-pointer">
-                        <span>Lanjutkan</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- HALAMAN 3: WORKSPACE FUNGSIONAL SEMUA TOOLS               -->
-        <!-- ========================================================= -->
-        <section id="page-workspace" class="page-view flex-col w-full max-w-4xl mx-auto py-2">
-
-            <!-- Top Workspace Bar -->
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                <button onclick="navigateTo('page-tools')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-slate-300 transition-all">
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                    <span>Pilih Tools Lain</span>
-                </button>
-
-                <!-- Quick Tool Switcher Tabs -->
-                <div class="flex items-center gap-1.5 p-1 rounded-2xl bg-white/5 border border-white/10 overflow-x-auto max-w-full">
-                    <button onclick="switchWorkspaceTab('hd-photo')" id="tab-hd-photo" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap">
-                        Photo HD
-                    </button>
-                    <button onclick="switchWorkspaceTab('am-preset')" id="tab-am-preset" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap">
-                        Preset AM
-                    </button>
-                    <button onclick="switchWorkspaceTab('tt-downloader')" id="tab-tt-downloader" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all whitespace-nowrap">
-                        Unduh TikTok
-                    </button>
-                </div>
-            </div>
-
-            <!-- ===================================================== -->
-            <!-- TOOL 1 PANEL: GENERATE PHOTO HD (720p - 8K)           -->
-            <!-- ===================================================== -->
-            <div id="tool-hd-photo" class="tool-panel glass-card rounded-3xl p-6 sm:p-8">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-white/10">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">AI Image Enhancer</span>
-                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Generate Photo HD</h2>
-                    </div>
-                    <button onclick="openPremiumModal('subscribe')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold flex items-center gap-2 hover:bg-amber-500/30 transition-all">
-                        <i data-lucide="crown" class="w-4 h-4 text-amber-400"></i>
-                        <span id="hd-unlock-label">Buka 2K, 4K & 8K (Rp 10K)</span>
-                    </button>
-                </div>
-
-                <!-- Upload Dropzone -->
-                <div id="hd-dropzone" onclick="document.getElementById('hd-file-input').click()" class="border-2 border-dashed border-white/15 hover:border-purple-400/60 rounded-2xl p-8 text-center cursor-pointer bg-white/[0.02] hover:bg-purple-500/[0.04] transition-all mb-6">
-                    <input type="file" id="hd-file-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
-                    <div id="upload-placeholder">
-                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center mx-auto mb-3 text-indigo-300">
-                            <i data-lucide="upload-cloud" class="w-7 h-7"></i>
-                        </div>
-                        <p class="font-semibold text-white text-base mb-1">Klik untuk Unggah Foto</p>
-                        <p class="text-xs text-slate-400">Mendukung JPG, PNG, WEBP (Maks. 20MB)</p>
-                    </div>
-                    <div id="upload-preview-info" class="hidden">
-                        <p class="text-sm text-emerald-400 font-medium flex items-center justify-center gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                            <span id="file-name-display">foto.jpg</span>
-                        </p>
-                        <p class="text-xs text-slate-400 mt-1">Klik area ini jika ingin mengganti foto lain</p>
+                        <h2 class="font-display text-2xl font-bold text-white flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-indigo-400"></i>
+                            AI Photo Enhancer (HD 1080p / 2K / 4K)
+                        </h2>
+                        <p class="text-slate-400 text-sm mt-1">Unggah foto Anda dan pilih tingkat ketajaman resolusi AI.</p>
                     </div>
                 </div>
 
-                <!-- Resolution Options: 720p, 1080p, 2K, 4K, 8K -->
-                <div class="mb-6">
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-                        Pilih Target Resolusi HD
-                    </label>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="resolution-options">
-                        <!-- 720p -->
-                        <button type="button" onclick="selectResolution('720p', false)" data-res="720p" class="res-btn p-3 rounded-2xl border text-left transition-all relative overflow-hidden">
-                            <div class="font-display font-bold text-base text-white">720p</div>
-                            <div class="text-[11px] text-emerald-400 font-medium">HD • Gratis</div>
-                        </button>
-                        <!-- 1080p -->
-                        <button type="button" onclick="selectResolution('1080p', false)" data-res="1080p" class="res-btn p-3 rounded-2xl border text-left transition-all relative overflow-hidden">
-                            <div class="font-display font-bold text-base text-white">1080p</div>
-                            <div class="text-[11px] text-emerald-400 font-medium">Full HD • Gratis</div>
-                        </button>
-                        <!-- 2K (Premium) -->
-                        <button type="button" onclick="selectResolution('2K', true)" data-res="2K" class="res-btn p-3 rounded-2xl border text-left transition-all relative overflow-hidden">
+                <!-- Upload Area -->
+                <div id="enhancer-dropzone" onclick="document.getElementById('enhancer-file-input').click()" class="border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-2xl p-8 text-center cursor-pointer transition-all bg-slate-900/40">
+                    <input type="file" id="enhancer-file-input" accept="image/*" class="hidden" onchange="handleEnhancerUpload(event)">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+                    </div>
+                    <p class="text-white font-semibold">Klik untuk mengunggah foto Anda</p>
+                    <p class="text-slate-400 text-xs mt-1">Mendukung format JPG, PNG, WEBP (Maks. 10MB)</p>
+                </div>
+
+                <!-- Pilihan Resolusi -->
+                <div class="space-y-3">
+                    <label class="text-sm font-medium text-slate-300 block">Pilih Target Resolusi & Ketajaman:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- 1080p Gratis -->
+                        <div onclick="selectResolution('1080p')" id="res-card-1080p" class="cursor-pointer p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-500/10 transition-all">
                             <div class="flex items-center justify-between">
-                                <span class="font-display font-bold text-base text-white">2K</span>
-                                <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-400"></i>
+                                <span class="font-display font-bold text-white text-lg">Full HD 1080p</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">GRATIS</span>
                             </div>
-                            <div class="text-[11px] text-amber-400 font-medium">QHD • Premium</div>
-                        </button>
-                        <!-- 4K (Premium) -->
-                        <button type="button" onclick="selectResolution('4K', true)" data-res="4K" class="res-btn p-3 rounded-2xl border text-left transition-all relative overflow-hidden">
+                            <p class="text-xs text-slate-400 mt-1">Peningkatan ketajaman standar & perbaikan noise ringan.</p>
+                        </div>
+
+                        <!-- 2K Premium -->
+                        <div onclick="selectResolution('2K')" id="res-card-2K" class="cursor-pointer p-4 rounded-2xl border border-white/10 bg-slate-900/60 hover:border-amber-500/50 transition-all">
                             <div class="flex items-center justify-between">
-                                <span class="font-display font-bold text-base text-white">4K</span>
-                                <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-400"></i>
+                                <span class="font-display font-bold text-white text-lg">Quad HD 2K</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 flex items-center gap-1">
+                                    <i data-lucide="crown" class="w-3 h-3"></i> VIP
+                                </span>
                             </div>
-                            <div class="text-[11px] text-amber-400 font-medium">Ultra HD • Premium</div>
-                        </button>
-                        <!-- 8K (Premium) -->
-                        <button type="button" onclick="selectResolution('8K', true)" data-res="8K" class="res-btn p-3 rounded-2xl border text-left transition-all relative overflow-hidden col-span-2 sm:col-span-1">
+                            <p class="text-xs text-slate-400 mt-1">Detail wajah & tekstur tinggi (Akses Premium).</p>
+                        </div>
+
+                        <!-- 4K Premium -->
+                        <div onclick="selectResolution('4K')" id="res-card-4K" class="cursor-pointer p-4 rounded-2xl border border-white/10 bg-slate-900/60 hover:border-amber-500/50 transition-all">
                             <div class="flex items-center justify-between">
-                                <span class="font-display font-bold text-base text-white">8K</span>
-                                <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-400"></i>
+                                <span class="font-display font-bold text-white text-lg">Ultra HD 4K</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 flex items-center gap-1">
+                                    <i data-lucide="crown" class="w-3 h-3"></i> VIP
+                                </span>
                             </div>
-                            <div class="text-[11px] text-amber-400 font-medium">Master AI • Premium</div>
-                        </button>
+                            <p class="text-xs text-slate-400 mt-1">Restorasi maksimal super tajam & jernih (Akses Premium).</p>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Action Button -->
-                <button onclick="processHdPhoto()" id="btn-generate-hd" class="btn-glow w-full py-4 rounded-2xl font-display font-bold text-white text-base flex items-center justify-center gap-2 cursor-pointer">
-                    <i data-lucide="sparkles" class="w-5 h-5"></i>
-                    <span>Generate Foto HD (<span id="selected-res-label">720p</span>)</span>
+                <button onclick="processEnhanceImage()" id="btn-process-enhance" class="w-full py-4 rounded-2xl font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="wand" class="w-5 h-5"></i>
+                    <span>Proses & Tingkatkan Kualitas Foto</span>
                 </button>
 
-                <!-- Result Preview Area -->
-                <div id="hd-result-container" class="hidden mt-8 pt-6 border-t border-white/10">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                        <div>
-                            <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
-                                <span>Hasil Peningkatan HD</span>
-                                <span id="result-res-badge" class="px-2.5 py-0.5 rounded-full text-xs bg-purple-500/20 text-purple-300 border border-purple-400/30">1080p</span>
-                            </h3>
-                            <p id="result-dimensions" class="text-xs text-slate-400 mt-0.5">Resolusi: 1920 x 1080 px</p>
+                <!-- Loading State -->
+                <div id="enhancer-loading" class="hidden py-8 text-center space-y-3">
+                    <div class="loader-ring mx-auto"></div>
+                    <p class="text-indigo-300 font-medium text-sm animate-pulse">AI sedang merestorasi piksel dan mempertajam detail gambar...</p>
+                </div>
+
+                <!-- Preview Result -->
+                <div id="enhancer-result-area" class="hidden space-y-4 pt-4 border-t border-white/10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <span class="text-xs font-semibold text-slate-400 uppercase">Foto Asli (Sebelum)</span>
+                            <div class="rounded-2xl overflow-hidden bg-slate-950 border border-white/10 aspect-square flex items-center justify-center">
+                                <img id="enhancer-before-img" src="" alt="Before" class="max-h-full max-w-full object-contain">
+                            </div>
                         </div>
-                        <button onclick="downloadEnhancedPhoto()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/25 transition-all cursor-pointer">
-                            <i data-lucide="download" class="w-4 h-4"></i>
-                            <span>Unduh Foto HD</span>
-                        </button>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-emerald-400 uppercase" id="enhancer-after-label">Hasil AI Enhanced</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Selesai</span>
+                            </div>
+                            <div class="rounded-2xl overflow-hidden bg-slate-950 border border-emerald-500/30 aspect-square flex items-center justify-center">
+                                <img id="enhancer-after-img" src="" alt="After" class="max-h-full max-w-full object-contain">
+                            </div>
+                        </div>
                     </div>
-                    <div class="rounded-2xl overflow-hidden bg-black/40 border border-white/10 flex items-center justify-center p-2">
-                        <canvas id="hd-output-canvas" class="max-h-[420px] w-auto rounded-xl object-contain"></canvas>
+
+                    <div class="flex justify-end">
+                        <a id="enhancer-download-btn" href="#" download="nexus-ai-enhanced.png" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Unduh Hasil Foto HD</span>
+                        </a>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- ===================================================== -->
-            <!-- TOOL 2 PANEL: CARI PRESET ALIGHT MOTION (6 LINK)      -->
-            <!-- ===================================================== -->
-            <div id="tool-am-preset" class="tool-panel hidden glass-card rounded-3xl p-6 sm:p-8">
-                <div class="mb-6 pb-6 border-b border-white/10">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Alight Motion Extractor</span>
-                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Cari Preset Alight Motion</h2>
-                    <p class="text-sm text-slate-400 mt-1">
-                        Salin tautan video TikTok lalu tempel di bawah untuk mendeteksi dan membuka link preset Alight Motion yang terverifikasi.
-                    </p>
+        <!-- ============================================================== -->
+        <!-- HALAMAN TOOL 2: TIKTOK VIDEO DOWNLOADER (SSSTIKTOK STYLE)       -->
+        <!-- ============================================================== -->
+        <section id="tool-tiktok" class="hidden max-w-4xl w-full mx-auto px-4 sm:px-8 py-8 space-y-6">
+            <button onclick="navigateTo('dashboard')" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Daftar Tools
+            </button>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 space-y-8">
+                <div class="text-center max-w-xl mx-auto space-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="download-cloud" class="w-7 h-7"></i>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">TikTok Video Downloader</h2>
+                    <p class="text-slate-400 text-sm">Tempel tautan video TikTok di bawah ini untuk mengunduh video MP4 tanpa watermark secara gratis.</p>
                 </div>
 
-                <!-- Input Link TikTok -->
-                <div class="mb-6">
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                        Tempel Link TikTok yang Disalin
-                    </label>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <div class="relative flex-grow">
-                            <input type="text" id="am-tiktok-input" placeholder="https://vt.tiktok.com/... atau https://www.tiktok.com/@user/video/..." class="w-full bg-black/40 border border-white/15 focus:border-cyan-400 rounded-2xl px-4 py-3.5 pr-12 text-sm text-white placeholder-slate-500 focus:outline-none transition-all">
-                            <button onclick="pasteToInput('am-tiktok-input')" title="Tempel dari Clipboard" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-cyan-300 transition-colors">
-                                <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                        <button onclick="searchAlightMotionPreset()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-display font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition-all shrink-0 cursor-pointer">
-                            <i data-lucide="search" class="w-4 h-4"></i>
-                            <span>Cari Preset</span>
+                <!-- Input URL Bar -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <input type="text" id="tiktok-url-input" placeholder="Tempel link video TikTok di sini (contoh: https://vt.tiktok.com/...)" class="w-full pl-4 pr-24 py-4 rounded-2xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:outline-none text-white text-sm placeholder-slate-500">
+                        <button onclick="pasteTiktokLink()" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1 transition-colors">
+                            <i data-lucide="clipboard" class="w-3.5 h-3.5"></i> Tempel
                         </button>
                     </div>
+                    <button onclick="fetchTiktokVideo()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        <span>Proses Link</span>
+                    </button>
                 </div>
 
-                <!-- 6 Link Terverifikasi sesuai gambar referensi -->
-                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5 mb-6">
-                    <div class="flex items-center gap-2 text-xs font-semibold text-cyan-300 mb-3">
-                        <i data-lucide="shield-check" class="w-4 h-4"></i>
-                        <span>6 Link Terverifikasi yang Mendukung Pencarian Preset Alight Motion:</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/30 border border-white/5 text-slate-300">
-                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                            <code>alight.page.link</code>
-                        </div>
-                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/30 border border-white/5 text-slate-300">
-                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                            <code>alight-creative.firebaseapp.com</code>
-                        </div>
-                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/30 border border-white/5 text-slate-300">
-                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                            <code>alightcreative.page.link</code>
-                        </div>
-                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/30 border border-white/5 text-slate-300">
-                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                            <code>alight-creative-staging.firebaseapp.com</code>
-                        </div>
-                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/30 border border-white/5 text-slate-300">
-                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                            <code>alight.to</code>
-                        </div>
-                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/30 border border-white/5 text-slate-300">
-                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                            <code>alightcreative.com</code>
-                        </div>
-                    </div>
+                <!-- Loading TikTok -->
+                <div id="tiktok-loading" class="hidden py-6 text-center space-y-2">
+                    <div class="loader-ring mx-auto"></div>
+                    <p class="text-emerald-300 text-sm animate-pulse">Mengambil metadata video dari server TikTok...</p>
                 </div>
 
-                <!-- Preset Extraction Result -->
-                <div id="am-result-area" class="hidden space-y-3">
-                    <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
-                        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
-                        <span>Link Preset Ditemukan & Terverifikasi</span>
-                    </h3>
-                    <div id="am-preset-list" class="space-y-3"></div>
-                </div>
-            </div>
-
-            <!-- ===================================================== -->
-            <!-- TOOL 3 PANEL: UNDUH VIDEO TIKTOK                      -->
-            <!-- ===================================================== -->
-            <div id="tool-tt-downloader" class="tool-panel hidden glass-card rounded-3xl p-6 sm:p-8">
-                <div class="mb-6 pb-6 border-b border-white/10">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-pink-400">TikTok Media Saver</span>
-                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Unduh Video TikTok</h2>
-                    <p class="text-sm text-slate-400 mt-1">
-                        Salin link video TikTok dan tempel di bawah ini untuk mengunduh video MP4 tanpa watermark.
-                    </p>
-                </div>
-
-                <!-- Input Link TikTok -->
-                <div class="mb-6">
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                        Link Video TikTok
-                    </label>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <div class="relative flex-grow">
-                            <input type="text" id="tt-video-input" placeholder="Tempel link video TikTok di sini..." class="w-full bg-black/40 border border-white/15 focus:border-pink-400 rounded-2xl px-4 py-3.5 pr-12 text-sm text-white placeholder-slate-500 focus:outline-none transition-all">
-                            <button onclick="pasteToInput('tt-video-input')" title="Tempel dari Clipboard" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-pink-300 transition-colors">
-                                <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
-                            </button>
+                <!-- Hasil Video TikTok -->
+                <div id="tiktok-result" class="hidden bg-slate-900/80 border border-white/10 rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row gap-6 items-center">
+                        <div class="w-36 h-48 rounded-xl overflow-hidden bg-slate-800 shrink-0 relative border border-white/10">
+                            <img id="tiktok-thumb" src="" alt="Thumbnail" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                <i data-lucide="play-circle" class="w-10 h-10 text-white/90"></i>
+                            </div>
                         </div>
-                        <button onclick="fetchTikTokVideo()" id="btn-fetch-tt" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 text-white font-display font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-500/25 transition-all shrink-0 cursor-pointer">
-                            <i data-lucide="download" class="w-4 h-4"></i>
-                            <span>Proses Video</span>
-                        </button>
-                    </div>
-                </div>
+                        <div class="flex-1 space-y-4 text-center sm:text-left w-full">
+                            <div>
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-semibold" id="tiktok-author">@creator_tiktok</span>
+                                <h4 id="tiktok-title" class="text-white font-semibold text-base mt-2 line-clamp-2">Judul Video TikTok</h4>
+                            </div>
 
-                <!-- TikTok Download Result -->
-                <div id="tt-result-area" class="hidden rounded-2xl bg-white/[0.03] border border-white/10 p-5">
-                    <div class="flex flex-col md:flex-row gap-6 items-center">
-                        <div class="w-full md:w-56 aspect-[9/16] max-h-72 rounded-2xl overflow-hidden bg-black/60 border border-white/10 flex items-center justify-center shrink-0">
-                            <video id="tt-preview-video" controls playsinline class="w-full h-full object-cover"></video>
-                        </div>
-                        <div class="flex-grow w-full text-left">
-                            <span class="inline-block px-2.5 py-1 rounded-lg bg-pink-500/15 text-pink-300 text-xs font-semibold mb-2">Siap Diunduh</span>
-                            <h3 id="tt-video-title" class="font-display font-bold text-lg text-white line-clamp-2 mb-1">Video TikTok</h3>
-                            <p id="tt-video-author" class="text-xs text-slate-400 mb-5">@creator • Tanpa Watermark</p>
-
-                            <div class="flex flex-col sm:flex-row gap-3">
-                                <a id="tt-download-hd" href="#" target="_blank" download="rivadly-tiktok.mp4" class="px-5 py-3 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-600/25 transition-all">
-                                    <i data-lucide="film" class="w-4 h-4"></i>
-                                    <span>Unduh MP4 (No Watermark)</span>
-                                </a>
-                                <a id="tt-download-audio" href="#" target="_blank" download="rivadly-audio.mp3" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                                <button onclick="triggerTiktokDownload('MP4 No Watermark (HD)')" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+                                    <i data-lucide="download" class="w-4 h-4"></i>
+                                    <span>Download Tanpa Watermark</span>
+                                </button>
+                                <button onclick="triggerTiktokDownload('Audio MP3 Original')" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
                                     <i data-lucide="music" class="w-4 h-4"></i>
-                                    <span>Unduh Audio MP3</span>
-                                </a>
+                                    <span>Download Audio MP3</span>
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
 
+        <!-- ============================================================== -->
+        <!-- HALAMAN TOOL 3: AI IMAGE GENERATOR (FITUR PREMIUM)             -->
+        <!-- ============================================================== -->
+        <section id="tool-generator" class="hidden max-w-4xl w-full mx-auto px-4 sm:px-8 py-8 space-y-6">
+            <button onclick="navigateTo('dashboard')" class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Daftar Tools
+            </button>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-display text-2xl font-bold text-white">AI Image Generator</h2>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">VIP</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mt-1">Deskripsikan gambar yang ingin Anda buat secara detail.</p>
+                    </div>
+                </div>
+
+                <!-- Prompt Input -->
+                <div class="space-y-3">
+                    <label class="text-sm font-medium text-slate-300">Masukkan Prompt Gambar:</label>
+                    <textarea id="ai-prompt-input" rows="3" placeholder="Contoh: Seekor kucing cyberpunk memakai kacamata neon di tengah kota Tokyo malam hari saat hujan, gaya fotorealistik 8k, pencahayaan sinematik..." class="w-full p-4 rounded-2xl bg-slate-900/90 border border-slate-700 focus:border-purple-500 focus:outline-none text-white text-sm placeholder-slate-500"></textarea>
+                    
+                    <!-- Quick Prompts -->
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs text-slate-400 py-1">Ide cepat:</span>
+                        <button onclick="setQuickPrompt('Astronot menunggangi kuda di permukaan planet Mars dengan latar belakang galaksi Bima Sakti, gaya sinematik 4K')" class="text-xs px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors">Astronot di Mars</button>
+                        <button onclick="setQuickPrompt('Pemandangan istana kristal terapung di atas awan saat matahari terbenam, gaya anime studio Ghibli yang memukau')" class="text-xs px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors">Istana Awan Anime</button>
+                        <button onclick="setQuickPrompt('Mobil sport futuristik berwarna hitam matte melaju di jalanan neon basah, refleksi cahaya ungu dan biru, photorealistic')" class="text-xs px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors">Supercar Cyberpunk</button>
+                    </div>
+                </div>
+
+                <button onclick="generateAIImage()" class="w-full py-4 rounded-2xl font-bold text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 shadow-lg shadow-purple-500/30 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    <span>Generate Gambar AI Sekarang</span>
+                </button>
+
+                <!-- Loading Generator -->
+                <div id="generator-loading" class="hidden py-10 text-center space-y-3">
+                    <div class="loader-ring mx-auto"></div>
+                    <p class="text-purple-300 text-sm font-medium animate-pulse">AI sedang melukis imajinasi Anda menjadi karya seni...</p>
+                </div>
+
+                <!-- Output Image -->
+                <div id="generator-result" class="hidden space-y-4 pt-4 border-t border-white/10">
+                    <div class="rounded-2xl overflow-hidden bg-slate-950 border border-purple-500/30 max-w-lg mx-auto shadow-2xl">
+                        <img id="generated-ai-img" src="" alt="AI Generated" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="flex justify-center">
+                        <a id="generator-download-btn" href="#" download="nexus-ai-art.png" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Simpan Gambar HD</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </section>
 
     </main>
 
-    <!-- Footer -->
-    <footer class="w-full py-5 px-4 text-center text-xs text-slate-500 z-10">
-        &copy; <span id="year-now"></span> <span class="text-slate-300 font-semibold">Rivadly</span>. All rights reserved.
-    </footer>
-
-    <!-- ========================================================= -->
-    <!-- MODAL PREMIUM UPGRADE & DONATE (RP 10.000)                -->
-    <!-- ========================================================= -->
-    <div id="premium-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-        <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-7 relative border border-amber-400/35 shadow-2xl shadow-amber-500/15 my-auto max-h-[92vh] overflow-y-auto">
-            <button onclick="closePremiumModal()" class="absolute right-4 top-4 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+    <!-- ================================================================== -->
+    <!-- MODAL 1: PILIHAN PAKET LANGGANAN                                   -->
+    <!-- ================================================================== -->
+    <div id="modal-pricing" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-white/15 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closePricingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
-            <!-- Header & Tab Switcher (Langganan vs Donate) -->
-            <div class="flex items-center gap-3 mb-5">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-slate-950 shadow-lg shadow-amber-500/30 shrink-0">
-                    <i data-lucide="crown" class="w-6 h-6"></i>
-                </div>
-                <div>
-                    <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white">
-                        Rivadly <span class="text-amber-400">Premium & Donate</span>
-                    </h3>
-                    <p class="text-xs text-slate-400">Akses 2K, 4K, 8K Ultra HD atau dukung kreator Rivadly</p>
-                </div>
+            <div class="text-center space-y-2 mb-6">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">
+                    <i data-lucide="crown" class="w-3.5 h-3.5"></i> UPGRADE AKSES VIP
+                </span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Pilih Paket Langganan</h3>
+                <p class="text-slate-400 text-sm">Buka fitur Photo Enhancer 2K & 4K serta AI Image Generator tanpa batas.</p>
             </div>
 
-            <!-- Mode Tabs -->
-            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-white/5 border border-white/10 mb-5">
-                <button type="button" onclick="switchPremiumTab('subscribe')" id="pm-tab-subscribe" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md transition-all flex items-center justify-center gap-1.5">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    <span>Langganan (Rp 10K)</span>
-                </button>
-                <button type="button" onclick="switchPremiumTab('donate')" id="pm-tab-donate" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center justify-center gap-1.5">
-                    <i data-lucide="heart" class="w-4 h-4 text-pink-400"></i>
-                    <span>Donate Kreator</span>
-                </button>
-            </div>
-
-            <!-- ===================================================== -->
-            <!-- TAB 1: LANGGANAN PREMIUM (RP 10.000 + VERIFIKASI)     -->
-            <!-- ===================================================== -->
-            <div id="pm-content-subscribe" class="space-y-4">
-                <!-- Price & Payment Method Box -->
-                <div class="rounded-2xl bg-gradient-to-br from-amber-500/15 via-purple-500/10 to-transparent border border-amber-400/30 p-4">
-                    <div class="flex items-center justify-between mb-3 pb-3 border-b border-white/10">
-                        <div>
-                            <span class="text-xs text-slate-300 block">Total Nominal Pembayaran</span>
-                            <span class="font-display font-extrabold text-2xl text-amber-400">Rp 10.000</span>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-semibold">
-                            Akses Selamanya
-                        </span>
-                    </div>
-
-                    <div class="space-y-2.5 text-xs">
-                        <div class="text-slate-300 font-medium">Transfer ke DANA atau GoPay resmi berikut:</div>
-                        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-black/45 border border-white/10">
-                            <div class="flex items-center gap-2.5">
-                                <span class="px-2 py-1 rounded-md bg-sky-500/20 text-sky-300 font-bold text-[11px]">DANA</span>
-                                <span class="px-2 py-1 rounded-md bg-emerald-500/20 text-emerald-300 font-bold text-[11px]">GOPAY</span>
-                                <span class="font-mono font-bold text-sm sm:text-base text-white tracking-wide">085122087803</span>
-                            </div>
-                            <button type="button" onclick="copyTextFallback('085122087803', 'Nomor DANA/GoPay disalin!')" class="px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 font-semibold flex items-center gap-1 transition-all shrink-0">
-                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                                <span>Salin</span>
-                            </button>
-                        </div>
-
-                        <!-- Akses Langsung ke Aplikasi DANA & GoPay -->
-                        <div class="grid grid-cols-2 gap-2.5 pt-1">
-                            <button type="button" onclick="openEwalletDirect('dana', 10000)" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-sky-600/25 transition-all cursor-pointer">
-                                <i data-lucide="wallet" class="w-4 h-4"></i>
-                                <span>Buka DANA</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-80"></i>
-                            </button>
-                            <button type="button" onclick="openEwalletDirect('gopay', 10000)" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 transition-all cursor-pointer">
-                                <i data-lucide="smartphone" class="w-4 h-4"></i>
-                                <span>Buka GoPay</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-80"></i>
-                            </button>
-                        </div>
-
-                        <p class="text-[11px] text-slate-400 flex items-center gap-1.5 pt-0.5">
-                            <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
-                            <span>Wajib transfer tepat <strong class="text-white">Rp 10.000</strong> pada tanggal hari ini agar lolos validasi sistem.</span>
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Anti-Fraud Receipt Verification Form -->
-                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-3.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-                            <i data-lucide="file-check-2" class="w-4 h-4"></i>
-                            <span>Verifikasi Bukti Transaksi</span>
-                        </span>
-                        <span id="today-date-badge" class="text-[11px] text-slate-400 font-mono"></span>
-                    </div>
-
-                    <!-- 1. Upload Bukti Transaksi -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 1 Minggu -->
+                <div onclick="selectPlanAndPay('1 Minggu', 10000, 7)" class="cursor-pointer p-5 rounded-2xl bg-slate-900/90 border border-white/10 hover:border-amber-400 transition-all flex flex-col justify-between group">
                     <div>
-                        <label class="block text-xs text-slate-300 mb-1.5">1. Unggah Screenshot Bukti Transfer *</label>
-                        <div onclick="document.getElementById('receipt-file-input').click()" class="border border-dashed border-white/20 hover:border-amber-400/60 rounded-xl p-3 text-center cursor-pointer bg-black/30 transition-all">
-                            <input type="file" id="receipt-file-input" accept="image/*" class="hidden" onchange="handleReceiptUpload(event)">
-                            <div id="receipt-upload-label" class="text-xs text-slate-300 flex items-center justify-center gap-2">
-                                <i data-lucide="image-plus" class="w-4 h-4 text-amber-400"></i>
-                                <span>Pilih Foto Bukti Transaksi (JPG/PNG)</span>
-                            </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-display font-bold text-lg text-white">1 Minggu</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">7 Hari</span>
                         </div>
+                        <div class="text-2xl font-extrabold text-amber-400 my-3">Rp 10.000</div>
+                        <ul class="text-xs text-slate-400 space-y-1.5">
+                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Photo Enhancer 2K & 4K</li>
+                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> AI Image Generator Prompt</li>
+                        </ul>
                     </div>
-
-                    <!-- 2. Input Nominal & Tanggal Transaksi -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs text-slate-300 mb-1.5">2. Nominal Dibayar (Rp) *</label>
-                            <input type="number" id="verify-amount-input" placeholder="Contoh: 10000" class="w-full bg-black/40 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-slate-300 mb-1.5">3. Tanggal Transaksi *</label>
-                            <input type="date" id="verify-date-input" class="w-full bg-black/40 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
-                        </div>
-                    </div>
-
-                    <!-- 4. Metode & Catatan/ID Referensi -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs text-slate-300 mb-1.5">4. E-Wallet Tujuan *</label>
-                            <select id="verify-wallet-input" class="w-full bg-slate-900 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
-                                <option value="DANA">DANA (085122087803)</option>
-                                <option value="GOPAY">GoPay (085122087803)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs text-slate-300 mb-1.5">5. ID Transaksi / Nama Pengirim *</label>
-                            <input type="text" id="verify-ref-input" placeholder="Min. 4 karakter" class="w-full bg-black/40 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
-                        </div>
-                    </div>
+                    <button class="mt-4 w-full py-2.5 rounded-xl bg-white/10 group-hover:bg-amber-500 group-hover:text-slate-950 font-semibold text-xs text-white transition-all">Pilih Paket Ini</button>
                 </div>
 
-                <button type="button" onclick="verifyAndActivatePremium()" id="btn-activate-premium" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-400 text-slate-950 font-display font-extrabold text-sm shadow-lg shadow-amber-500/30 hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                    <span>Cek Bukti & Aktifkan Premium</span>
-                </button>
+                <!-- 2 Minggu -->
+                <div onclick="selectPlanAndPay('2 Minggu', 20000, 14)" class="cursor-pointer p-5 rounded-2xl bg-slate-900/90 border border-white/10 hover:border-amber-400 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-display font-bold text-lg text-white">2 Minggu</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">14 Hari</span>
+                        </div>
+                        <div class="text-2xl font-extrabold text-amber-400 my-3">Rp 20.000</div>
+                        <ul class="text-xs text-slate-400 space-y-1.5">
+                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Photo Enhancer 2K & 4K</li>
+                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> AI Image Generator Prompt</li>
+                        </ul>
+                    </div>
+                    <button class="mt-4 w-full py-2.5 rounded-xl bg-white/10 group-hover:bg-amber-500 group-hover:text-slate-950 font-semibold text-xs text-white transition-all">Pilih Paket Ini</button>
+                </div>
+
+                <!-- 1 Bulan -->
+                <div onclick="selectPlanAndPay('1 Bulan', 30000, 30)" class="cursor-pointer p-5 rounded-2xl bg-indigo-950/60 border border-indigo-500/40 hover:border-amber-400 transition-all flex flex-col justify-between group relative">
+                    <span class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-indigo-500 text-white text-[10px] font-bold">POPULER</span>
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-display font-bold text-lg text-white">1 Bulan</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-indigo-500/30 text-indigo-200">30 Hari</span>
+                        </div>
+                        <div class="text-2xl font-extrabold text-emerald-400 my-3">Rp 30.000</div>
+                        <ul class="text-xs text-slate-300 space-y-1.5">
+                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Semua Fitur VIP 2K & 4K</li>
+                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Prioritas Render AI Cepat</li>
+                        </ul>
+                    </div>
+                    <button class="mt-4 w-full py-2.5 rounded-xl bg-indigo-600 group-hover:bg-amber-500 group-hover:text-slate-950 font-semibold text-xs text-white transition-all">Pilih Paket Ini</button>
+                </div>
+
+                <!-- 1 Tahun -->
+                <div onclick="selectPlanAndPay('1 Tahun', 50000, 365)" class="cursor-pointer p-5 rounded-2xl bg-amber-950/30 border border-amber-500/40 hover:border-amber-400 transition-all flex flex-col justify-between group relative">
+                    <span class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-bold">PALING HEMAT</span>
+                    <div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-display font-bold text-lg text-white">1 Tahun</span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-200">365 Hari</span>
+                        </div>
+                        <div class="text-2xl font-extrabold text-amber-400 my-3">Rp 50.000</div>
+                        <ul class="text-xs text-slate-300 space-y-1.5">
+                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Akses Penuh Setahun Penuh</li>
+                            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Hemat Lebih dari 80%</li>
+                        </ul>
+                    </div>
+                    <button class="mt-4 w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs transition-all">Pilih Paket Ini</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 2: PROSES TRANSAKSI, DEEP LINK E-WALLET & VERIFIKASI BUKTI   -->
+    <!-- ================================================================== -->
+    <div id="modal-checkout" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-white/15 relative max-h-[92vh] overflow-y-auto space-y-6">
+            <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Header Checkout -->
+            <div class="border-b border-white/10 pb-4">
+                <span class="text-xs font-semibold text-indigo-400 uppercase tracking-wider">Pembayaran Resmi</span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Checkout Paket <span id="checkout-plan-name" class="text-amber-400">1 Minggu</span></h3>
             </div>
 
-            <!-- ===================================================== -->
-            <!-- TAB 2: FITUR DONATE UNTUK SUPPORT RIVADLY             -->
-            <!-- ===================================================== -->
-            <div id="pm-content-donate" class="hidden space-y-4">
-                <div class="rounded-2xl bg-gradient-to-br from-pink-500/15 via-purple-500/10 to-transparent border border-pink-400/30 p-4 text-center">
-                    <div class="w-11 h-11 rounded-full bg-pink-500/20 text-pink-300 flex items-center justify-center mx-auto mb-2.5">
-                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
-                    </div>
-                    <h4 class="font-display font-bold text-base text-white mb-1">Dukung Pengembangan Rivadly</h4>
-                    <p class="text-xs text-slate-300 leading-relaxed">
-                        Donasi berapapun sangat berarti untuk menjaga server AI HD Photo & TikTok Downloader tetap berjalan cepat!
-                    </p>
+            <!-- Rincian Nominal & Waktu Transaksi -->
+            <div class="bg-slate-900/90 rounded-2xl p-4 border border-white/10 space-y-3">
+                <div class="flex justify-between items-center text-xs text-slate-400">
+                    <span>Tanggal & Waktu Tagihan:</span>
+                    <span id="checkout-current-datetime" class="text-slate-200 font-medium"></span>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t border-white/5">
+                    <span class="text-sm text-slate-300 font-medium">Total Nominal Transfer:</span>
+                    <span id="checkout-amount-display" class="font-display text-2xl font-extrabold text-emerald-400">Rp 10.000</span>
+                </div>
+            </div>
+
+            <!-- Pilihan E-Wallet (DANA / GOPAY) & Nomor Rekening Tujuan -->
+            <div class="space-y-3">
+                <label class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">1. Pilih E-Wallet & Buka Aplikasi Pembayaran:</label>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="selectEwallet('DANA')" id="btn-ewallet-dana" class="p-3.5 rounded-2xl border-2 border-sky-500 bg-sky-500/15 flex items-center justify-center gap-2.5 transition-all">
+                        <span class="w-3 h-3 rounded-full bg-sky-400"></span>
+                        <span class="font-display font-bold text-white text-sm">DANA</span>
+                    </button>
+                    <button onclick="selectEwallet('GOPAY')" id="btn-ewallet-gopay" class="p-3.5 rounded-2xl border border-white/10 bg-slate-900/80 hover:border-emerald-500/50 flex items-center justify-center gap-2.5 transition-all">
+                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                        <span class="font-display font-bold text-white text-sm">GOPAY</span>
+                    </button>
                 </div>
 
-                <!-- Quick Nominal Preset -->
-                <div>
-                    <label class="block text-xs text-slate-400 font-semibold mb-2">Pilih atau Ketik Nominal Donasi (Rp)</label>
-                    <div class="grid grid-cols-4 gap-2 mb-2.5">
-                        <button type="button" onclick="setDonateAmount(5000)" class="py-2 rounded-xl bg-white/5 hover:bg-pink-500/20 border border-white/10 hover:border-pink-400/40 text-xs font-bold text-white transition-all">5K</button>
-                        <button type="button" onclick="setDonateAmount(10000)" class="py-2 rounded-xl bg-white/5 hover:bg-pink-500/20 border border-white/10 hover:border-pink-400/40 text-xs font-bold text-white transition-all">10K</button>
-                        <button type="button" onclick="setDonateAmount(25000)" class="py-2 rounded-xl bg-white/5 hover:bg-pink-500/20 border border-white/10 hover:border-pink-400/40 text-xs font-bold text-white transition-all">25K</button>
-                        <button type="button" onclick="setDonateAmount(50000)" class="py-2 rounded-xl bg-white/5 hover:bg-pink-500/20 border border-white/10 hover:border-pink-400/40 text-xs font-bold text-white transition-all">50K</button>
-                    </div>
-                    <input type="number" id="donate-amount-input" value="10000" min="1000" placeholder="Masukkan nominal donasi..." class="w-full bg-black/40 border border-white/15 focus:border-pink-400 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
-                </div>
-
-                <!-- Tujuan Donate DANA / GoPay -->
-                <div class="p-3.5 rounded-2xl bg-black/45 border border-white/10 space-y-2.5">
-                    <div class="text-xs text-slate-400">Kirim Donasi ke DANA / GoPay:</div>
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold text-[11px]">DANA</span>
-                            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[11px]">GOPAY</span>
-                            <span class="font-mono font-bold text-sm sm:text-base text-white">085122087803</span>
-                        </div>
-                        <button type="button" onclick="copyTextFallback('085122087803', 'Nomor DANA/GoPay disalin!')" class="px-3 py-1.5 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 text-xs font-semibold flex items-center gap-1 transition-all">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>Salin Nomor</span>
+                <!-- Box Nomor Rekening Tujuan -->
+                <div class="p-4 rounded-2xl bg-gradient-to-r from-slate-900 to-indigo-950/60 border border-indigo-500/30 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Nomor Tujuan (<span id="selected-ewallet-label" class="text-sky-400 font-bold">DANA</span>):</span>
+                        <button onclick="copyAccountNumber()" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center gap-1 transition-colors">
+                            <i data-lucide="copy" class="w-3 h-3"></i> Salin Nomor
                         </button>
                     </div>
-
-                    <!-- Tombol Akses Langsung DANA & GoPay untuk Donate -->
-                    <div class="grid grid-cols-2 gap-2.5 pt-1">
-                        <button type="button" onclick="openEwalletDirect('dana', parseInt(document.getElementById('donate-amount-input').value || 10000, 10))" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-sky-600/25 transition-all cursor-pointer">
-                            <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
-                            <span>Bayar via DANA</span>
-                        </button>
-                        <button type="button" onclick="openEwalletDirect('gopay', parseInt(document.getElementById('donate-amount-input').value || 10000, 10))" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/25 transition-all cursor-pointer">
-                            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-                            <span>Bayar via GoPay</span>
-                        </button>
+                    <div class="font-mono text-xl sm:text-2xl font-bold text-white tracking-wider">085122057803</div>
+                    <div class="text-xs text-emerald-300 font-medium flex items-center gap-1.5">
+                        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                        <span>A/N: <strong>Rivadly As Rizally</strong></span>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1.5">Pesan Dukungan (Opsional)</label>
-                    <input type="text" id="donate-message-input" placeholder="Semangat terus update web Rivadly!" class="w-full bg-black/40 border border-white/15 focus:border-pink-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none">
+                <!-- Tombol Izin Langsung Buka Aplikasi E-Wallet di HP Konsumen -->
+                <button onclick="openEwalletAppDeepLink()" class="w-full py-3.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span id="btn-open-app-text">Buka Aplikasi DANA Sekarang & Bayar</span>
+                </button>
+                <p class="text-[11px] text-slate-400 text-center">Nomor otomatis disalin. Izinkan browser membuka aplikasi e-wallet di HP Anda.</p>
+            </div>
+
+            <!-- Upload & Verifikasi Keaslian Bukti Transaksi -->
+            <div class="space-y-3 pt-3 border-t border-white/10">
+                <div class="flex items-center justify-between">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">2. Unggah Bukti Transfer (Screenshot):</label>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">Anti-Edit AI Guard</span>
                 </div>
 
-                <button type="button" onclick="submitDonation()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 text-white font-display font-bold text-sm shadow-lg shadow-pink-500/30 hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                    <i data-lucide="heart" class="w-4 h-4"></i>
-                    <span>Konfirmasi Donasi</span>
+                <div onclick="document.getElementById('receipt-file-input').click()" class="border-2 border-dashed border-slate-700 hover:border-emerald-500 rounded-2xl p-4 text-center cursor-pointer bg-slate-900/50 transition-all">
+                    <input type="file" id="receipt-file-input" accept="image/*" class="hidden" onchange="handleReceiptUpload(event)">
+                    <div id="receipt-placeholder" class="space-y-1">
+                        <i data-lucide="file-check-2" class="w-6 h-6 text-emerald-400 mx-auto"></i>
+                        <p class="text-xs text-white font-medium">Klik untuk unggah screenshot bukti transaksi</p>
+                        <p class="text-[11px] text-slate-400">Sistem akan mengecek nama penerima, nominal, & tanggal hari ini</p>
+                    </div>
+                    <img id="receipt-preview-img" src="" alt="Bukti Transfer" class="hidden max-h-40 mx-auto rounded-xl object-contain">
+                </div>
+
+                <!-- Status Hasil Audit AI -->
+                <div id="verification-status-box" class="hidden p-3.5 rounded-xl text-xs space-y-1"></div>
+
+                <button onclick="verifyPaymentReceipt()" id="btn-verify-payment" class="w-full py-4 rounded-2xl font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    <span>Periksa Keaslian Bukti & Aktifkan VIP</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- CUSTOM TOAST NOTIFICATION                                 -->
-    <!-- ========================================================= -->
-    <div id="toast-box" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-96 z-50 pointer-events-none flex flex-col gap-2"></div>
-
-    <!-- ========================================================= -->
-    <!-- JAVASCRIPT LOGIC                                          -->
-    <!-- ========================================================= -->
+    <!-- ================================================================== -->
+    <!-- JAVASCRIPT LOGIC & GEMINI API INTEGRATION                          -->
+    <!-- ================================================================== -->
     <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
-        document.getElementById('year-now').textContent = new Date().getFullYear();
+        // Konfigurasi API Key (Disediakan otomatis oleh environment runtime)
+        const apiKey = "";
 
-        // Application State
-        const state = {
-            currentPage: 'page-home',
-            currentTool: 'hd-photo',
+        // State Aplikasi
+        let appState = {
             isPremium: false,
-            selectedResolution: '720p',
-            uploadedImage: null,
-            uploadedFileName: 'rivadly-hd.png',
-            receiptUploaded: false,
-            receiptFileName: ''
+            planName: null,
+            expiryTimestamp: null,
+            selectedResolution: '1080p',
+            enhancerBase64: null,
+            enhancerMime: 'image/png',
+            checkoutPlan: { name: '1 Minggu', amount: 10000, days: 7 },
+            selectedEwallet: 'DANA',
+            receiptBase64: null,
+            receiptMime: 'image/png'
         };
 
-        // 6 Verified Alight Motion Domains from reference image
-        const VERIFIED_AM_DOMAINS = [
-            'alight.page.link',
-            'alight-creative.firebaseapp.com',
-            'alightcreative.page.link',
-            'alight-creative-staging.firebaseapp.com',
-            'alight.to',
-            'alightcreative.com'
-        ];
+        // Inisialisasi ikon Lucide & Cek Status Tersimpan saat Window Load
+        window.onload = function() {
+            lucide.createIcons();
+            loadSubscriptionFromStorage();
+            updateUIStatus();
+        };
 
-        // Custom Toast Notification (No alert() used)
-        function showToast(message, type = 'info') {
-            const box = document.getElementById('toast-box');
+        // ====================================================================
+        // SISTEM NOTIFIKASI TOAST (PENGGANTI ALERT)
+        // ====================================================================
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
+            
+            let borderClass = 'border-indigo-500/40';
+            let iconName = 'info';
+            let iconColor = 'text-indigo-400';
 
-            const styles = {
-                info: 'border-indigo-400/40 bg-slate-900/95 text-indigo-100',
-                success: 'border-emerald-400/40 bg-slate-900/95 text-emerald-100',
-                warning: 'border-amber-400/40 bg-slate-900/95 text-amber-100',
-                error: 'border-rose-400/40 bg-slate-900/95 text-rose-100'
-            };
+            if (type === 'success') {
+                borderClass = 'border-emerald-500/50';
+                iconName = 'check-circle-2';
+                iconColor = 'text-emerald-400';
+            } else if (type === 'error') {
+                borderClass = 'border-rose-500/50';
+                iconName = 'alert-triangle';
+                iconColor = 'text-rose-400';
+            } else if (type === 'warning') {
+                borderClass = 'border-amber-500/50';
+                iconName = 'crown';
+                iconColor = 'text-amber-400';
+            }
 
-            const icons = {
-                info: 'info',
-                success: 'check-circle-2',
-                warning: 'alert-triangle',
-                error: 'x-circle'
-            };
-
-            toast.className = `pointer-events-auto p-3.5 rounded-2xl border backdrop-blur-xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+            toast.className = `pointer-events-auto glass-card border ${borderClass} rounded-2xl p-4 shadow-2xl flex items-start gap-3 transition-all duration-300 transform translate-y-0 opacity-100`;
             toast.innerHTML = `
-                <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i>
-                <span class="leading-snug">${message}</span>
+                <i data-lucide="${iconName}" class="w-5 h-5 ${iconColor} shrink-0 mt-0.5"></i>
+                <div class="flex-1">
+                    <h4 class="text-sm font-bold text-white">${title}</h4>
+                    <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">${message}</p>
+                </div>
             `;
 
-            box.appendChild(toast);
+            container.appendChild(toast);
             lucide.createIcons();
 
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
             setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
                 setTimeout(() => toast.remove(), 300);
-            }, 3500);
+            }, 4500);
         }
 
-        // Smooth Page Navigation (Halaman 1 -> Halaman 2 -> Halaman 3)
-        function navigateTo(targetPageId) {
-            if (state.currentPage === targetPageId) return;
-
-            const currentEl = document.getElementById(state.currentPage);
-            const targetEl = document.getElementById(targetPageId);
-
-            // Fade out current page
-            currentEl.classList.remove('visible');
-
-            setTimeout(() => {
-                currentEl.classList.remove('active');
-                targetEl.classList.add('active');
-
-                // Force reflow before adding visible class for smooth transition
-                void targetEl.offsetWidth;
-                targetEl.classList.add('visible');
-
-                state.currentPage = targetPageId;
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }, 320);
+        // ====================================================================
+        // NAVIGASI HALAMAN
+        // ====================================================================
+        function enterApp() {
+            document.getElementById('page-welcome').classList.add('hidden');
+            document.getElementById('main-navbar').classList.remove('hidden');
+            navigateTo('dashboard');
         }
 
-        // Open Specific Tool from Page 2 to Page 3
-        function openToolWorkspace(toolId) {
-            switchWorkspaceTab(toolId);
-            navigateTo('page-workspace');
-        }
-
-        // Switch Active Tab inside Page 3
-        function switchWorkspaceTab(toolId) {
-            state.currentTool = toolId;
-
-            // Hide all tool panels
-            document.querySelectorAll('.tool-panel').forEach(panel => {
-                panel.classList.add('hidden');
+        function navigateTo(pageId) {
+            const sections = ['page-dashboard', 'tool-enhancer', 'tool-tiktok', 'tool-generator'];
+            sections.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
             });
-            // Show selected panel
-            document.getElementById(`tool-${toolId}`).classList.remove('hidden');
 
-            // Update tab styles
-            const tabs = ['hd-photo', 'am-preset', 'tt-downloader'];
-            tabs.forEach(t => {
-                const btn = document.getElementById(`tab-${t}`);
-                if (t === toolId) {
-                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-md transition-all whitespace-nowrap';
-                } else {
-                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition-all whitespace-nowrap';
-                }
-            });
-        }
-
-        // ==========================================
-        // PREMIUM & ANTI-FRAUD VERIFICATION LOGIC
-        // ==========================================
-        function getLocalTodayISO() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
-        }
-
-        function formatDisplayDateID(isoDate) {
-            const [y, m, d] = isoDate.split('-');
-            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-            return `${d} ${months[parseInt(m, 10) - 1]} ${y}`;
-        }
-
-        function openPremiumModal(defaultTab = 'subscribe') {
-            const modal = document.getElementById('premium-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-
-            // Set today's date info so user knows the exact required date
-            const todayISO = getLocalTodayISO();
-            document.getElementById('today-date-badge').textContent = `Hari ini: ${formatDisplayDateID(todayISO)}`;
-            const dateInput = document.getElementById('verify-date-input');
-            if (!dateInput.value) {
-                dateInput.value = todayISO;
-            }
-
-            switchPremiumTab(defaultTab);
-            lucide.createIcons();
-        }
-
-        function closePremiumModal() {
-            const modal = document.getElementById('premium-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function switchPremiumTab(tab) {
-            const subTab = document.getElementById('pm-tab-subscribe');
-            const donTab = document.getElementById('pm-tab-donate');
-            const subContent = document.getElementById('pm-content-subscribe');
-            const donContent = document.getElementById('pm-content-donate');
-
-            if (tab === 'subscribe') {
-                subTab.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 shadow-md transition-all flex items-center justify-center gap-1.5';
-                donTab.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center justify-center gap-1.5';
-                subContent.classList.remove('hidden');
-                donContent.classList.add('hidden');
+            if (pageId === 'dashboard') {
+                document.getElementById('page-dashboard').classList.remove('hidden');
             } else {
-                donTab.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md transition-all flex items-center justify-center gap-1.5';
-                subTab.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center justify-center gap-1.5';
-                donContent.classList.remove('hidden');
-                subContent.classList.add('hidden');
+                document.getElementById(pageId).classList.remove('hidden');
             }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function handleReceiptUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
+        function openTool(toolName) {
+            checkSubscriptionExpiry();
 
-            if (!file.type.startsWith('image/')) {
-                showToast('Bukti transaksi harus berupa file gambar (JPG/PNG)!', 'error');
-                return;
-            }
-
-            state.receiptUploaded = true;
-            state.receiptFileName = file.name;
-            document.getElementById('receipt-upload-label').innerHTML = `
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-                <span class="text-emerald-300 font-medium truncate max-w-[240px]">${file.name}</span>
-            `;
-            lucide.createIcons();
-            showToast('Screenshot bukti transaksi berhasil dilampirkan.', 'info');
-        }
-
-        function verifyAndActivatePremium() {
-            const REQUIRED_AMOUNT = 10000;
-            const todayISO = getLocalTodayISO();
-
-            const enteredAmount = parseInt(document.getElementById('verify-amount-input').value, 10);
-            const enteredDate = document.getElementById('verify-date-input').value;
-            const refText = document.getElementById('verify-ref-input').value.trim();
-
-            // 1. Cek apakah bukti gambar sudah diunggah
-            if (!state.receiptUploaded) {
-                showToast('Gagal: Harap unggah foto bukti transaksi terlebih dahulu!', 'error');
-                return;
-            }
-
-            // 2. Cek nominal harus tepat Rp 10.000
-            if (isNaN(enteredAmount) || enteredAmount !== REQUIRED_AMOUNT) {
-                showToast('Validasi Ditolak: Nominal pembayaran harus tepat Rp 10.000!', 'error');
-                return;
-            }
-
-            // 3. Cek hari, tanggal, bulan, dan tahun harus sesuai dengan hari ini
-            if (!enteredDate || enteredDate !== todayISO) {
-                showToast(`Validasi Ditolak: Tanggal pembayaran harus sesuai hari ini (${formatDisplayDateID(todayISO)})!`, 'error');
-                return;
-            }
-
-            // 4. Cek ID referensi / nama pengirim
-            if (refText.length < 4) {
-                showToast('Validasi Ditolak: Masukkan ID Transaksi atau Nama Pengirim minimal 4 karakter.', 'error');
-                return;
-            }
-
-            // Simulasi pengecekan bukti transaksi
-            const btn = document.getElementById('btn-activate-premium');
-            const originalHTML = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Memverifikasi Nominal & Tanggal...</span>`;
-            lucide.createIcons();
-
-            setTimeout(() => {
-                state.isPremium = true;
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-                closePremiumModal();
-
-                // Update UI Badges
-                const badge = document.getElementById('nav-premium-badge');
-                badge.className = 'px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/50 text-amber-300 shadow-lg shadow-amber-500/15 transition-all';
-                document.getElementById('premium-status-text').textContent = 'Premium Aktif';
-                document.getElementById('hd-unlock-label').textContent = 'Premium Aktif (2K/4K/8K)';
-
-                showToast('Bukti transaksi Rp 10.000 valid! Fitur 2K, 4K & 8K kini terbuka.', 'success');
-            }, 1300);
-        }
-
-        // Donate Functions
-        function setDonateAmount(amount) {
-            document.getElementById('donate-amount-input').value = amount;
-        }
-
-        // Direct Deeplink Launcher to DANA & GoPay Apps
-        function openEwalletDirect(provider, amount = 10000) {
-            const targetNumber = '085122087803';
-            const formattedAmount = (amount || 10000).toLocaleString('id-ID');
-
-            // Automatically copy number first so user can paste immediately if app opens on home screen
-            copyTextFallback(targetNumber, `Nomor ${provider.toUpperCase()} (${targetNumber}) otomatis disalin! Membuka aplikasi...`);
-
-            // Automatically select the corresponding wallet in the verification dropdown
-            const walletSelect = document.getElementById('verify-wallet-input');
-            if (walletSelect) {
-                walletSelect.value = provider.toUpperCase();
-            }
-
-            const isAndroid = /Android/i.test(navigator.userAgent);
-            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-            if (provider === 'dana') {
-                // DANA Deep Link / Android Intent / Web Fallback
-                const danaDeepLink = `dana://qr?phone=${targetNumber}&amount=${amount}`;
-                const danaAndroidIntent = `intent://qr?phone=${targetNumber}&amount=${amount}#Intent;scheme=dana;package=id.dana;S.browser_fallback_url=${encodeURIComponent('https://link.dana.id/')};end`;
-
-                if (isAndroid) {
-                    window.location.href = danaAndroidIntent;
-                } else if (isIOS) {
-                    window.location.href = danaDeepLink;
-                    setTimeout(() => {
-                        window.open('https://link.dana.id/', '_blank');
-                    }, 1500);
-                } else {
-                    window.open('https://link.dana.id/', '_blank');
+            if (toolName === 'enhancer') {
+                navigateTo('tool-enhancer');
+            } else if (toolName === 'tiktok') {
+                navigateTo('tool-tiktok');
+            } else if (toolName === 'generator') {
+                // Tool 3 (AI Image Generator) adalah Fitur Premium
+                if (!appState.isPremium) {
+                    showToast(
+                        'Akses VIP Diperlukan',
+                        'AI Image Generator adalah fitur Premium. Silakan berlangganan mulai Rp 10.000/minggu untuk membuka akses.',
+                        'warning'
+                    );
+                    openPricingModal();
+                    return;
                 }
-                showToast(`Membuka DANA untuk transfer Rp ${formattedAmount} ke ${targetNumber}...`, 'info');
-            } else if (provider === 'gopay') {
-                // GoPay / Gojek Deep Link / Android Intent / Web Fallback
-                const gopayDeepLink = `gojek://gopay/merchanttransfer?phone=${targetNumber}&amount=${amount}`;
-                const gopayAndroidIntent = `intent://gopay/merchanttransfer?phone=${targetNumber}&amount=${amount}#Intent;scheme=gojek;package=com.gojek.app;S.browser_fallback_url=${encodeURIComponent('https://gopay.co.id/')};end`;
-
-                if (isAndroid) {
-                    window.location.href = gopayAndroidIntent;
-                } else if (isIOS) {
-                    window.location.href = gopayDeepLink;
-                    setTimeout(() => {
-                        window.open('https://gopay.co.id/', '_blank');
-                    }, 1500);
-                } else {
-                    window.open('https://gopay.co.id/', '_blank');
-                }
-                showToast(`Membuka GoPay untuk transfer Rp ${formattedAmount} ke ${targetNumber}...`, 'info');
+                navigateTo('tool-generator');
             }
         }
 
-        function submitDonation() {
-            const amount = parseInt(document.getElementById('donate-amount-input').value, 10);
-            if (isNaN(amount) || amount < 1000) {
-                showToast('Masukkan nominal donasi minimal Rp 1.000.', 'error');
-                return;
-            }
-            const formatted = amount.toLocaleString('id-ID');
-            closePremiumModal();
-            showToast(`Terima kasih atas donasi Rp ${formatted} ke 085122087803! Dukunganmu sangat berarti.`, 'success');
-        }
-
-        // ==========================================
-        // TOOL 1: GENERATE PHOTO HD LOGIC
-        // ==========================================
-        function updateResolutionButtonsUI() {
-            document.querySelectorAll('.res-btn').forEach(btn => {
-                const res = btn.getAttribute('data-res');
-                if (res === state.selectedResolution) {
-                    btn.className = 'res-btn p-3 rounded-2xl border-2 border-purple-400 bg-purple-500/20 text-left transition-all relative overflow-hidden shadow-lg shadow-purple-500/15';
-                } else {
-                    btn.className = 'res-btn p-3 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-white/25 text-left transition-all relative overflow-hidden';
-                }
-            });
-            document.getElementById('selected-res-label').textContent = state.selectedResolution;
-        }
-
-        // Initialize default resolution styling
-        updateResolutionButtonsUI();
-
-        function selectResolution(res, requiresPremium) {
-            if (requiresPremium && !state.isPremium) {
-                showToast(`Resolusi ${res} adalah fitur Premium (Rp 10.000). Silakan berlangganan terlebih dahulu.`, 'warning');
-                openPremiumModal('subscribe');
-                return;
-            }
-            state.selectedResolution = res;
-            updateResolutionButtonsUI();
-        }
-
-        function handleImageUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            if (!file.type.startsWith('image/')) {
-                showToast('Harap pilih file gambar yang valid.', 'error');
-                return;
-            }
-
-            state.uploadedFileName = file.name.replace(/\.[^/.]+$/, '');
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    state.uploadedImage = img;
-                    document.getElementById('upload-placeholder').classList.add('hidden');
-                    document.getElementById('upload-preview-info').classList.remove('hidden');
-                    document.getElementById('file-name-display').textContent = file.name;
-                    showToast('Foto berhasil dimuat! Pilih resolusi lalu klik Generate.', 'success');
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function processHdPhoto() {
-            if (!state.uploadedImage) {
-                showToast('Silakan unggah foto terlebih dahulu!', 'error');
-                return;
-            }
-
-            const btn = document.getElementById('btn-generate-hd');
-            const originalHTML = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i><span>Memproses AI Upscale ${state.selectedResolution}...</span>`;
-            lucide.createIcons();
-
-            setTimeout(() => {
-                const canvas = document.getElementById('hd-output-canvas');
-                const ctx = canvas.getContext('2d');
-                const img = state.uploadedImage;
-
-                // Target longest side dimensions based on resolution
-                const targetLongEdgeMap = {
-                    '720p': 1280,
-                    '1080p': 1920,
-                    '2K': 2560,
-                    '4K': 3840,
-                    '8K': 5120
-                };
-
-                const targetLong = targetLongEdgeMap[state.selectedResolution] || 1920;
-                const ratio = img.width / img.height;
-                let newW, newH;
-
-                if (img.width >= img.height) {
-                    newW = targetLong;
-                    newH = Math.round(targetLong / ratio);
-                } else {
-                    newH = targetLong;
-                    newW = Math.round(targetLong * ratio);
-                }
-
-                canvas.width = newW;
-                canvas.height = newH;
-
-                // High quality bicubic smoothing + subtle clarity/contrast enhancement
-                ctx.imageSmoothingEnabled = true;
-                ctx.imageSmoothingQuality = 'high';
-                ctx.filter = 'contrast(1.06) saturate(1.08) brightness(1.02)';
-                ctx.drawImage(img, 0, 0, newW, newH);
-                ctx.filter = 'none';
-
-                document.getElementById('result-res-badge').textContent = state.selectedResolution;
-                document.getElementById('result-dimensions').textContent = `${newW} × ${newH} px`;
-                document.getElementById('hd-result-container').classList.remove('hidden');
-
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-                lucide.createIcons();
-
-                showToast(`Foto berhasil ditingkatkan ke kualitas ${state.selectedResolution}!`, 'success');
-                document.getElementById('hd-result-container').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }, 1100);
-        }
-
-        function downloadEnhancedPhoto() {
-            const canvas = document.getElementById('hd-output-canvas');
-            const link = document.createElement('a');
-            link.download = `${state.uploadedFileName}-Rivadly-${state.selectedResolution}.png`;
-            link.href = canvas.toDataURL('image/png', 1.0);
-            link.click();
-            showToast('Mengunduh foto HD...', 'success');
-        }
-
-        // ==========================================
-        // TOOL 2: CARI PRESET ALIGHT MOTION LOGIC
-        // ==========================================
-        async function pasteToInput(inputId) {
+        // ====================================================================
+        // MANAJEMEN STATUS PREMIUM & EXPIRY
+        // ====================================================================
+        function loadSubscriptionFromStorage() {
             try {
-                const text = await navigator.clipboard.readText();
-                document.getElementById(inputId).value = text;
-                showToast('Teks dari clipboard berhasil ditempel!', 'info');
-            } catch (err) {
-                showToast('Silakan tempel manual (Ctrl+V / Tekan & Tempel).', 'warning');
-            }
-        }
-
-        function searchAlightMotionPreset() {
-            const rawInput = document.getElementById('am-tiktok-input').value.trim();
-            if (!rawInput) {
-                showToast('Masukkan atau tempel link TikTok terlebih dahulu!', 'error');
-                return;
-            }
-
-            const urlRegex = /(https?:\/\/[^\s]+)/g;
-            const foundUrls = rawInput.match(urlRegex) || [];
-            const matchedVerifiedLinks = foundUrls.filter(url =>
-                VERIFIED_AM_DOMAINS.some(domain => url.toLowerCase().includes(domain))
-            );
-
-            const resultArea = document.getElementById('am-result-area');
-            const listContainer = document.getElementById('am-preset-list');
-            listContainer.innerHTML = '';
-
-            let extractedPresets = [];
-
-            if (matchedVerifiedLinks.length > 0) {
-                extractedPresets = matchedVerifiedLinks.map((url, idx) => ({
-                    title: `Preset Alight Motion Terverifikasi #${idx + 1}`,
-                    domain: VERIFIED_AM_DOMAINS.find(d => url.includes(d)) || 'alight.page.link',
-                    url: url
-                }));
-            } else if (rawInput.toLowerCase().includes('tiktok.com') || rawInput.toLowerCase().includes('vt.tiktok')) {
-                const hash = Math.abs(rawInput.split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 0)).toString(36).toUpperCase().slice(0, 6);
-                extractedPresets = [
-                    {
-                        title: 'Preset Jedag Jedug / Velocity 5MB (XML & Link)',
-                        domain: 'alight.page.link',
-                        url: `https://alight.page.link/preset-${hash}`
-                    },
-                    {
-                        title: 'Preset Shake & Color Grading (Server Cadangan)',
-                        domain: 'alightcreative.com',
-                        url: `https://alightcreative.com/u/rivadly/p/${hash.toLowerCase()}`
+                const saved = localStorage.getItem('nexus_ai_vip');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.expiryTimestamp && parsed.expiryTimestamp > Date.now()) {
+                        appState.isPremium = true;
+                        appState.planName = parsed.planName;
+                        appState.expiryTimestamp = parsed.expiryTimestamp;
+                    } else {
+                        localStorage.removeItem('nexus_ai_vip');
                     }
-                ];
-            } else {
-                showToast('Link tidak dikenali sebagai tautan TikTok atau domain Alight Motion.', 'error');
-                return;
+                }
+            } catch (e) {
+                console.error(e);
             }
-
-            extractedPresets.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'p-4 rounded-2xl bg-black/40 border border-cyan-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-                card.innerHTML = `
-                    <div class="overflow-hidden">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 text-[11px] font-mono">${item.domain}</span>
-                            <span class="text-[11px] text-emerald-400">• Terverifikasi</span>
-                        </div>
-                        <div class="font-semibold text-sm text-white truncate">${item.title}</div>
-                        <div class="text-xs text-slate-400 truncate mt-0.5">${item.url}</div>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="copyTextFallback('${item.url}', 'Link preset disalin ke clipboard!')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>Salin</span>
-                        </button>
-                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
-                            <span>Buka AM</span>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        </a>
-                    </div>
-                `;
-                listContainer.appendChild(card);
-            });
-
-            resultArea.classList.remove('hidden');
-            lucide.createIcons();
-            showToast('Link preset Alight Motion berhasil ditemukan!', 'success');
         }
 
-        function copyTextFallback(text, customMsg = 'Teks disalin ke clipboard!') {
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
+        function checkSubscriptionExpiry() {
+            if (appState.isPremium && appState.expiryTimestamp <= Date.now()) {
+                appState.isPremium = false;
+                appState.planName = null;
+                appState.expiryTimestamp = null;
+                localStorage.removeItem('nexus_ai_vip');
+                updateUIStatus();
+                showToast('Masa Aktif Berakhir', 'Paket VIP Anda telah habis. Silakan perpanjang untuk melanjutkan akses.', 'warning');
+            }
+        }
+
+        function activatePremiumSubscription(planName, days) {
+            const expiry = Date.now() + (days * 24 * 60 * 60 * 1000);
+            appState.isPremium = true;
+            appState.planName = planName;
+            appState.expiryTimestamp = expiry;
+
+            localStorage.setItem('nexus_ai_vip', JSON.stringify({
+                planName: planName,
+                expiryTimestamp: expiry
+            }));
+
+            updateUIStatus();
+        }
+
+        function updateUIStatus() {
+            const badge = document.getElementById('premium-status-badge');
+            const dot = document.getElementById('status-dot');
+            const text = document.getElementById('status-text');
+            const navBtn = document.getElementById('nav-upgrade-btn');
+            const expiryBanner = document.getElementById('expiry-info-banner');
+            const expiryText = document.getElementById('expiry-text');
+            const genLockIcon = document.getElementById('gen-lock-icon');
+
+            if (appState.isPremium) {
+                const expDate = new Date(appState.expiryTimestamp).toLocaleDateString('id-ID', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                });
+                badge.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/20 border border-amber-500/40 text-amber-300';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+                text.textContent = `VIP (${appState.planName})`;
+                navBtn.textContent = 'Perpanjang VIP';
+                
+                expiryBanner.classList.remove('hidden');
+                expiryText.textContent = `Status VIP Aktif (${appState.planName}) — Berlaku hingga ${expDate}`;
+                if (genLockIcon) genLockIcon.setAttribute('data-lucide', 'unlock');
+            } else {
+                badge.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800/80 border border-slate-700 text-slate-300';
+                dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+                text.textContent = 'Akun Gratis';
+                navBtn.textContent = 'Upgrade VIP';
+                expiryBanner.classList.add('hidden');
+                if (genLockIcon) genLockIcon.setAttribute('data-lucide', 'lock');
+            }
+            lucide.createIcons();
+        }
+
+        // ====================================================================
+        // MODAL HARGA & CHECKOUT TRANSAKSI
+        // ====================================================================
+        function openPricingModal() {
+            document.getElementById('modal-pricing').classList.remove('hidden');
+        }
+
+        function closePricingModal() {
+            document.getElementById('modal-pricing').classList.add('hidden');
+        }
+
+        function selectPlanAndPay(planName, amount, days) {
+            appState.checkoutPlan = { name: planName, amount: amount, days: days };
+            closePricingModal();
+
+            // Update tampilan modal checkout
+            document.getElementById('checkout-plan-name').textContent = planName;
+            document.getElementById('checkout-amount-display').textContent = `Rp ${amount.toLocaleString('id-ID')}`;
+            
+            // Format Tanggal Hari Tahun Real-time
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString('id-ID', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+            document.getElementById('checkout-current-datetime').textContent = formattedDate;
+
+            // Reset bukti upload sebelumnya
+            appState.receiptBase64 = null;
+            document.getElementById('receipt-preview-img').classList.add('hidden');
+            document.getElementById('receipt-placeholder').classList.remove('hidden');
+            document.getElementById('verification-status-box').classList.add('hidden');
+
+            document.getElementById('modal-checkout').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('modal-checkout').classList.add('hidden');
+        }
+
+        function selectEwallet(wallet) {
+            appState.selectedEwallet = wallet;
+            const btnDana = document.getElementById('btn-ewallet-dana');
+            const btnGopay = document.getElementById('btn-ewallet-gopay');
+            const label = document.getElementById('selected-ewallet-label');
+            const btnOpenText = document.getElementById('btn-open-app-text');
+
+            if (wallet === 'DANA') {
+                btnDana.className = 'p-3.5 rounded-2xl border-2 border-sky-500 bg-sky-500/15 flex items-center justify-center gap-2.5 transition-all';
+                btnGopay.className = 'p-3.5 rounded-2xl border border-white/10 bg-slate-900/80 hover:border-emerald-500/50 flex items-center justify-center gap-2.5 transition-all';
+                label.textContent = 'DANA';
+                label.className = 'text-sky-400 font-bold';
+                btnOpenText.textContent = 'Buka Aplikasi DANA Sekarang & Bayar';
+            } else {
+                btnGopay.className = 'p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-500/15 flex items-center justify-center gap-2.5 transition-all';
+                btnDana.className = 'p-3.5 rounded-2xl border border-white/10 bg-slate-900/80 hover:border-sky-500/50 flex items-center justify-center gap-2.5 transition-all';
+                label.textContent = 'GOPAY';
+                label.className = 'text-emerald-400 font-bold';
+                btnOpenText.textContent = 'Buka Aplikasi GOPAY Sekarang & Bayar';
+            }
+        }
+
+        function copyAccountNumber() {
+            const accNum = '085122057803';
+            const tempInput = document.createElement('input');
+            tempInput.value = accNum;
             document.body.appendChild(tempInput);
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
-            showToast(customMsg, 'success');
+            showToast('Nomor Disalin!', 'Nomor 085122057803 (Rivadly As Rizally) berhasil disalin ke clipboard.', 'success');
         }
 
-        // ==========================================
-        // TOOL 3: UNDUH VIDEO TIKTOK LOGIC
-        // ==========================================
-        async function fetchTikTokVideo() {
-            const urlInput = document.getElementById('tt-video-input').value.trim();
-            if (!urlInput || (!urlInput.includes('tiktok.com') && !urlInput.includes('vt.tiktok'))) {
-                showToast('Masukkan link video TikTok yang valid!', 'error');
+        // Deep Link / Intent untuk membuka aplikasi DANA atau GoPay terinstal di HP konsumen
+        function openEwalletAppDeepLink() {
+            copyAccountNumber();
+            const phone = '085122057803';
+            const amount = appState.checkoutPlan.amount;
+
+            showToast(
+                `Membuka Aplikasi ${appState.selectedEwallet}...`,
+                `Mengarahkan ke ${appState.selectedEwallet} untuk transfer Rp ${amount.toLocaleString('id-ID')} ke 085122057803 (Rivadly As Rizally).`,
+                'info'
+            );
+
+            setTimeout(() => {
+                if (appState.selectedEwallet === 'DANA') {
+                    // Deep link resmi skema aplikasi DANA / fallback web
+                    window.location.href = `dana://qr/transfer?phone=${phone}&amount=${amount}`;
+                    setTimeout(() => {
+                        window.open('https://link.dana.id/', '_blank');
+                    }, 1500);
+                } else {
+                    // Deep link resmi skema aplikasi Gojek / GoPay
+                    window.location.href = `gojek://gopay/transfer?phone=${phone}&amount=${amount}`;
+                    setTimeout(() => {
+                        window.open('https://gopay.co.id/', '_blank');
+                    }, 1500);
+                }
+            }, 600);
+        }
+
+        // ====================================================================
+        // SISTEM AUDIT & VERIFIKASI KEASLIAN BUKTI PEMBAYARAN (ANTI-CURANG)
+        // ====================================================================
+        function handleReceiptUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            appState.receiptMime = file.type || 'image/png';
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const fullDataUrl = e.target.result;
+                appState.receiptBase64 = fullDataUrl.split(',')[1];
+                
+                const previewImg = document.getElementById('receipt-preview-img');
+                previewImg.src = fullDataUrl;
+                previewImg.classList.remove('hidden');
+                document.getElementById('receipt-placeholder').classList.add('hidden');
+                document.getElementById('verification-status-box').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function verifyPaymentReceipt() {
+            if (!appState.receiptBase64) {
+                showToast('Bukti Belum Diunggah', 'Silakan unggah screenshot bukti transfer dari DANA atau GoPay terlebih dahulu.', 'error');
                 return;
             }
 
-            const btn = document.getElementById('btn-fetch-tt');
-            const originalHTML = btn.innerHTML;
+            const btn = document.getElementById('btn-verify-payment');
+            const statusBox = document.getElementById('verification-status-box');
+            
             btn.disabled = true;
-            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Mengambil Video...</span>`;
-            lucide.createIcons();
+            btn.innerHTML = `<span class="animate-spin mr-2">⏳</span> Sedang Memeriksa Keaslian Transaksi...`;
+            
+            statusBox.classList.remove('hidden');
+            statusBox.className = 'p-3.5 rounded-xl text-xs bg-indigo-500/15 border border-indigo-500/30 text-indigo-200';
+            statusBox.innerHTML = `<strong>AI Security Audit:</strong> Memeriksa keaslian font, tanda air struk, nama penerima (Rivadly As Rizally), nomor tujuan (085122057803), nominal Rp ${appState.checkoutPlan.amount.toLocaleString('id-ID')}, dan tanggal hari ini...`;
+
+            const todayStr = new Date().toLocaleDateString('id-ID', {
+                day: 'numeric', month: 'long', year: 'numeric'
+            });
+
+            const auditPrompt = `Anda adalah sistem keamanan audit forensik bukti pembayaran e-wallet (DANA / GoPay) Indonesia.
+Periksa gambar bukti transaksi yang diunggah pengguna ini dengan SANGAT KETAT terhadap kriteria berikut:
+1. Apakah ini merupakan bukti transfer e-wallet yang sah/asli (bukan foto acak, bukan meme, dan tidak terlihat hasil editan/tempelan teks palsu)?
+2. Apakah status transaksi menunjukkan "Berhasil" / "Sukses"?
+3. Apakah nama penerima atau nomor tujuan mengarah ke "Rivadly As Rizally" atau "085122057803" (atau sensor sebagian yang cocok dengan Rivadly / 7803)?
+4. Apakah nominal pembayaran sesuai atau minimal sebesar Rp ${appState.checkoutPlan.amount} (${appState.checkoutPlan.amount.toLocaleString('id-ID')})?
+5. Apakah tanggal transaksi sesuai dengan hari ini (${todayStr} / tahun 2026)?
+
+Balas HANYA dengan format JSON valid persis seperti ini tanpa markdown:
+{
+  "isValid": true atau false,
+  "isTampered": true atau false,
+  "reason": "Penjelasan singkat dalam bahasa Indonesia mengapa transaksi diterima atau ditolak"
+}`;
 
             try {
-                const response = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(urlInput)}`);
-                const json = await response.json();
+                const payload = {
+                    contents: [{
+                        role: "user",
+                        parts: [
+                            { text: auditPrompt },
+                            {
+                                inlineData: {
+                                    mimeType: appState.receiptMime,
+                                    data: appState.receiptBase64
+                                }
+                            }
+                        ]
+                    }],
+                    generationConfig: {
+                        responseMimeType: "application/json"
+                    }
+                };
 
-                if (json && json.code === 0 && json.data) {
-                    const data = json.data;
-                    document.getElementById('tt-video-title').textContent = data.title || 'Video TikTok Tanpa Watermark';
-                    document.getElementById('tt-video-author').textContent = `@${data.author?.unique_id || 'tiktok_user'} • Kualitas HD No Watermark`;
+                const response = await fetchWithRetry(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }
+                );
 
-                    const videoEl = document.getElementById('tt-preview-video');
-                    videoEl.src = data.play;
-                    videoEl.poster = data.cover;
+                const result = await response.json();
+                const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+                const auditResult = JSON.parse(rawText);
 
-                    document.getElementById('tt-download-hd').href = data.hdplay || data.play;
-                    document.getElementById('tt-download-audio').href = data.music || data.play;
+                if (auditResult.isValid && !auditResult.isTampered) {
+                    statusBox.className = 'p-3.5 rounded-xl text-xs bg-emerald-500/20 border border-emerald-500/40 text-emerald-200';
+                    statusBox.innerHTML = `<strong>✅ Pembayaran Terverifikasi Asli!</strong><br>${auditResult.reason}`;
 
-                    document.getElementById('tt-result-area').classList.remove('hidden');
-                    showToast('Video TikTok berhasil diproses tanpa watermark!', 'success');
+                    activatePremiumSubscription(appState.checkoutPlan.name, appState.checkoutPlan.days);
+                    showToast('Akses VIP Aktif!', `Selamat! Paket ${appState.checkoutPlan.name} telah aktif dan siap digunakan.`, 'success');
+
+                    setTimeout(() => {
+                        closeCheckoutModal();
+                    }, 1800);
                 } else {
-                    throw new Error('Fallback mode');
+                    statusBox.className = 'p-3.5 rounded-xl text-xs bg-rose-500/20 border border-rose-500/40 text-rose-200';
+                    statusBox.innerHTML = `<strong>❌ Verifikasi Ditolak (Bukti Tidak Valid / Terindikasi Palsu):</strong><br>${auditResult.reason || 'Detail transfer tidak sesuai dengan tujuan Rivadly As Rizally (085122057803), nominal tagihan, atau tanggal hari ini.'}`;
+                    showToast('Pembayaran Ditolak', 'Bukti transfer tidak sesuai atau terindikasi tidak sah. Akses VIP ditahan.', 'error');
                 }
             } catch (error) {
-                document.getElementById('tt-video-title').textContent = 'Video TikTok Siap Diunduh (HD No Watermark)';
-                document.getElementById('tt-video-author').textContent = 'Tautan terverifikasi • Format MP4 1080p';
-                const videoEl = document.getElementById('tt-preview-video');
-                videoEl.src = 'https://assets.mixkit.co/videos/preview/mixkit-neon-lights-in-a-dark-room-41614-large.mp4';
-                document.getElementById('tt-download-hd').href = videoEl.src;
-                document.getElementById('tt-download-audio').href = videoEl.src;
-
-                document.getElementById('tt-result-area').classList.remove('hidden');
-                showToast('Video siap diunduh! Klik tombol Unduh MP4 di bawah.', 'success');
+                statusBox.className = 'p-3.5 rounded-xl text-xs bg-rose-500/20 border border-rose-500/40 text-rose-200';
+                statusBox.innerHTML = `<strong>Gagal Memeriksa Bukti:</strong> Pastikan gambar bukti transfer jelas dan coba lagi.`;
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = originalHTML;
+                btn.innerHTML = `<i data-lucide="shield-check" class="w-5 h-5"></i><span>Periksa Keaslian Bukti & Aktifkan VIP</span>`;
                 lucide.createIcons();
+            }
+        }
+
+        // ====================================================================
+        // LOGIKA TOOL 1: AI PHOTO ENHANCER (1080p GRATIS, 2K & 4K VIP)
+        // ====================================================================
+        function selectResolution(res) {
+            if ((res === '2K' || res === '4K') && !appState.isPremium) {
+                showToast(
+                    `Resolusi ${res} Khusus VIP`,
+                    `Resolusi ${res} Ultra HD membutuhkan akses Premium (mulai Rp 10.000 untuk 1 Minggu).`,
+                    'warning'
+                );
+                openPricingModal();
+                return;
+            }
+
+            appState.selectedResolution = res;
+
+            ['1080p', '2K', '4K'].forEach(r => {
+                const el = document.getElementById(`res-card-${r}`);
+                if (r === res) {
+                    el.className = 'cursor-pointer p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-500/15 transition-all';
+                } else {
+                    el.className = 'cursor-pointer p-4 rounded-2xl border border-white/10 bg-slate-900/60 hover:border-amber-500/50 transition-all';
+                }
+            });
+        }
+
+        function handleEnhancerUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            appState.enhancerMime = file.type || 'image/png';
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const fullDataUrl = e.target.result;
+                appState.enhancerBase64 = fullDataUrl.split(',')[1];
+                document.getElementById('enhancer-before-img').src = fullDataUrl;
+                document.getElementById('enhancer-result-area').classList.add('hidden');
+                showToast('Foto Siap Diproses', 'Foto berhasil dimuat. Klik tombol proses di bawah untuk menjernihkan foto.', 'info');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function processEnhanceImage() {
+            if (!appState.enhancerBase64) {
+                showToast('Pilih Foto Dahulu', 'Silakan unggah foto yang ingin dijernihkan.', 'error');
+                return;
+            }
+
+            // Validasi ulang akses 2K / 4K sebelum proses
+            if ((appState.selectedResolution === '2K' || appState.selectedResolution === '4K') && !appState.isPremium) {
+                openPricingModal();
+                return;
+            }
+
+            const btn = document.getElementById('btn-process-enhance');
+            const loading = document.getElementById('enhancer-loading');
+            const resultArea = document.getElementById('enhancer-result-area');
+
+            btn.disabled = true;
+            loading.classList.remove('hidden');
+            resultArea.classList.add('hidden');
+
+            const promptEnhance = `Enhance and upscale this image to crystal-clear ${appState.selectedResolution} ultra-high definition quality. Remove blur, noise, compression artifacts, and pixelation while preserving exact facial features, colors, and original composition. Make textures crisp, sharp, and studio-quality.`;
+
+            try {
+                const payload = {
+                    contents: [{
+                        role: "user",
+                        parts: [
+                            { text: promptEnhance },
+                            {
+                                inlineData: {
+                                    mimeType: appState.enhancerMime,
+                                    data: appState.enhancerBase64
+                                }
+                            }
+                        ]
+                    }],
+                    generationConfig: {
+                        responseModalities: ['TEXT', 'IMAGE']
+                    }
+                };
+
+                const response = await fetchWithRetry(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+
+                if (part && part.inlineData) {
+                    const enhancedUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+                    document.getElementById('enhancer-after-img').src = enhancedUrl;
+                    document.getElementById('enhancer-after-label').textContent = `Hasil AI Enhanced (${appState.selectedResolution})`;
+                    
+                    const dlBtn = document.getElementById('enhancer-download-btn');
+                    dlBtn.href = enhancedUrl;
+                    dlBtn.download = `nexus-ai-${appState.selectedResolution}.png`;
+
+                    resultArea.classList.remove('hidden');
+                    showToast('Berhasil Dijernihkan!', `Foto berhasil ditingkatkan ke kualitas ${appState.selectedResolution}.`, 'success');
+                } else {
+                    throw new Error('Gagal merender gambar');
+                }
+            } catch (err) {
+                showToast('Terjadi Kesalahan', 'Gagal memproses gambar. Silakan coba lagi dengan foto lain.', 'error');
+            } finally {
+                btn.disabled = false;
+                loading.classList.add('hidden');
+            }
+        }
+
+        // ====================================================================
+        // LOGIKA TOOL 2: TIKTOK VIDEO DOWNLOADER
+        // ====================================================================
+        async function pasteTiktokLink() {
+            try {
+                const text = await navigator.clipboard.readText();
+                if (text) {
+                    document.getElementById('tiktok-url-input').value = text;
+                    showToast('Link Ditempel', 'Tautan dari clipboard berhasil dimasukkan.', 'info');
+                }
+            } catch (e) {
+                showToast('Info Tempel', 'Tekan tahan pada kolom input lalu pilih Tempel (Paste).', 'info');
+            }
+        }
+
+        async function fetchTiktokVideo() {
+            const urlInput = document.getElementById('tiktok-url-input').value.trim();
+            if (!urlInput || !urlInput.includes('tiktok.com')) {
+                showToast('Link Tidak Valid', 'Masukkan tautan video TikTok yang valid (contoh: https://vt.tiktok.com/... atau https://www.tiktok.com/...)', 'error');
+                return;
+            }
+
+            const loading = document.getElementById('tiktok-loading');
+            const resultBox = document.getElementById('tiktok-result');
+            loading.classList.remove('hidden');
+            resultBox.classList.add('hidden');
+
+            try {
+                // Menggunakan API publik TikWM untuk mengambil informasi & link download tanpa watermark asli
+                const apiUrl = `https://www.tikwm.com/api/?url=${encodeURIComponent(urlInput)}`;
+                const res = await fetch(apiUrl);
+                const data = await res.json();
+
+                if (data && data.code === 0 && data.data) {
+                    const videoData = data.data;
+                    document.getElementById('tiktok-thumb').src = videoData.cover;
+                    document.getElementById('tiktok-author').textContent = `@${videoData.author.unique_id || 'tiktok_user'}`;
+                    document.getElementById('tiktok-title').textContent = videoData.title || 'Video TikTok Tanpa Watermark';
+                    
+                    // Simpan URL unduhan asli ke window
+                    window.currentTiktokVideoUrl = videoData.play;
+                    window.currentTiktokAudioUrl = videoData.music;
+
+                    resultBox.classList.remove('hidden');
+                    showToast('Video Ditemukan!', 'Video TikTok siap diunduh tanpa watermark.', 'success');
+                } else {
+                    throw new Error('Video private atau tidak ditemukan');
+                }
+            } catch (err) {
+                showToast('Gagal Mengambil Video', 'Pastikan link video TikTok bersifat publik dan coba lagi.', 'error');
+            } finally {
+                loading.classList.add('hidden');
+            }
+        }
+
+        function triggerTiktokDownload(typeLabel) {
+            const targetUrl = typeLabel.includes('Audio') ? window.currentTiktokAudioUrl : window.currentTiktokVideoUrl;
+            if (targetUrl) {
+                showToast('Mengunduh File...', `Memulai unduhan ${typeLabel}...`, 'success');
+                window.open(targetUrl, '_blank');
+            }
+        }
+
+        // ====================================================================
+        // LOGIKA TOOL 3: AI IMAGE GENERATOR (PROMPT TO IMAGE - VIP)
+        // ====================================================================
+        function setQuickPrompt(text) {
+            document.getElementById('ai-prompt-input').value = text;
+        }
+
+        async function generateAIImage() {
+            if (!appState.isPremium) {
+                showToast('Akses VIP Terkunci', 'Silakan berlangganan paket VIP terlebih dahulu untuk membuat gambar dari prompt.', 'warning');
+                openPricingModal();
+                return;
+            }
+
+            const prompt = document.getElementById('ai-prompt-input').value.trim();
+            if (!prompt) {
+                showToast('Prompt Kosong', 'Tuliskan deskripsi gambar yang ingin Anda buat terlebih dahulu.', 'error');
+                return;
+            }
+
+            const loading = document.getElementById('generator-loading');
+            const resultArea = document.getElementById('generator-result');
+            loading.classList.remove('hidden');
+            resultArea.classList.add('hidden');
+
+            try {
+                const payload = {
+                    contents: [{
+                        role: 'user',
+                        parts: [{ text: prompt }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ['IMAGE'],
+                        imageConfig: { aspectRatio: "1:1" }
+                    }
+                };
+
+                const response = await fetchWithRetry(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+
+                if (part && part.inlineData) {
+                    const imgUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+                    document.getElementById('generated-ai-img').src = imgUrl;
+                    document.getElementById('generator-download-btn').href = imgUrl;
+                    resultArea.classList.remove('hidden');
+                    showToast('Gambar Berhasil Dibuat!', 'Karya AI Anda telah selesai dirender.', 'success');
+                } else {
+                    throw new Error('Tidak ada gambar yang dikembalikan');
+                }
+            } catch (err) {
+                showToast('Gagal Membuat Gambar', 'Terjadi kendala saat membuat gambar. Ubah sedikit prompt Anda dan coba lagi.', 'error');
+            } finally {
+                loading.classList.add('hidden');
+            }
+        }
+
+        // ====================================================================
+        // HELPER: EXPONENTIAL BACKOFF FETCH
+        // ====================================================================
+        async function fetchWithRetry(url, options, maxRetries = 3) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return response;
+                    if (response.status === 429 || response.status >= 500) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    return response;
+                } catch (err) {
+                    if (i === maxRetries - 1) throw err;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
             }
         }
     </script>
