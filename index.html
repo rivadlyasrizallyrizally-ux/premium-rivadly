@@ -675,7 +675,22 @@
                                 <span>Salin</span>
                             </button>
                         </div>
-                        <p class="text-[11px] text-slate-400 flex items-center gap-1.5">
+
+                        <!-- Akses Langsung ke Aplikasi DANA & GoPay -->
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <button type="button" onclick="openEwalletDirect('dana', 10000)" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-sky-600/25 transition-all cursor-pointer">
+                                <i data-lucide="wallet" class="w-4 h-4"></i>
+                                <span>Buka DANA</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-80"></i>
+                            </button>
+                            <button type="button" onclick="openEwalletDirect('gopay', 10000)" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 transition-all cursor-pointer">
+                                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                                <span>Buka GoPay</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-80"></i>
+                            </button>
+                        </div>
+
+                        <p class="text-[11px] text-slate-400 flex items-center gap-1.5 pt-0.5">
                             <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
                             <span>Wajib transfer tepat <strong class="text-white">Rp 10.000</strong> pada tanggal hari ini agar lolos validasi sistem.</span>
                         </p>
@@ -765,7 +780,7 @@
                 </div>
 
                 <!-- Tujuan Donate DANA / GoPay -->
-                <div class="p-3.5 rounded-2xl bg-black/45 border border-white/10 space-y-2">
+                <div class="p-3.5 rounded-2xl bg-black/45 border border-white/10 space-y-2.5">
                     <div class="text-xs text-slate-400">Kirim Donasi ke DANA / GoPay:</div>
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
@@ -776,6 +791,18 @@
                         <button type="button" onclick="copyTextFallback('085122087803', 'Nomor DANA/GoPay disalin!')" class="px-3 py-1.5 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 text-xs font-semibold flex items-center gap-1 transition-all">
                             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                             <span>Salin Nomor</span>
+                        </button>
+                    </div>
+
+                    <!-- Tombol Akses Langsung DANA & GoPay untuk Donate -->
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button type="button" onclick="openEwalletDirect('dana', parseInt(document.getElementById('donate-amount-input').value || 10000, 10))" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-sky-600/25 transition-all cursor-pointer">
+                            <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+                            <span>Bayar via DANA</span>
+                        </button>
+                        <button type="button" onclick="openEwalletDirect('gopay', parseInt(document.getElementById('donate-amount-input').value || 10000, 10))" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/25 transition-all cursor-pointer">
+                            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                            <span>Bayar via GoPay</span>
                         </button>
                     </div>
                 </div>
@@ -1054,6 +1081,58 @@
         // Donate Functions
         function setDonateAmount(amount) {
             document.getElementById('donate-amount-input').value = amount;
+        }
+
+        // Direct Deeplink Launcher to DANA & GoPay Apps
+        function openEwalletDirect(provider, amount = 10000) {
+            const targetNumber = '085122087803';
+            const formattedAmount = (amount || 10000).toLocaleString('id-ID');
+
+            // Automatically copy number first so user can paste immediately if app opens on home screen
+            copyTextFallback(targetNumber, `Nomor ${provider.toUpperCase()} (${targetNumber}) otomatis disalin! Membuka aplikasi...`);
+
+            // Automatically select the corresponding wallet in the verification dropdown
+            const walletSelect = document.getElementById('verify-wallet-input');
+            if (walletSelect) {
+                walletSelect.value = provider.toUpperCase();
+            }
+
+            const isAndroid = /Android/i.test(navigator.userAgent);
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+            if (provider === 'dana') {
+                // DANA Deep Link / Android Intent / Web Fallback
+                const danaDeepLink = `dana://qr?phone=${targetNumber}&amount=${amount}`;
+                const danaAndroidIntent = `intent://qr?phone=${targetNumber}&amount=${amount}#Intent;scheme=dana;package=id.dana;S.browser_fallback_url=${encodeURIComponent('https://link.dana.id/')};end`;
+
+                if (isAndroid) {
+                    window.location.href = danaAndroidIntent;
+                } else if (isIOS) {
+                    window.location.href = danaDeepLink;
+                    setTimeout(() => {
+                        window.open('https://link.dana.id/', '_blank');
+                    }, 1500);
+                } else {
+                    window.open('https://link.dana.id/', '_blank');
+                }
+                showToast(`Membuka DANA untuk transfer Rp ${formattedAmount} ke ${targetNumber}...`, 'info');
+            } else if (provider === 'gopay') {
+                // GoPay / Gojek Deep Link / Android Intent / Web Fallback
+                const gopayDeepLink = `gojek://gopay/merchanttransfer?phone=${targetNumber}&amount=${amount}`;
+                const gopayAndroidIntent = `intent://gopay/merchanttransfer?phone=${targetNumber}&amount=${amount}#Intent;scheme=gojek;package=com.gojek.app;S.browser_fallback_url=${encodeURIComponent('https://gopay.co.id/')};end`;
+
+                if (isAndroid) {
+                    window.location.href = gopayAndroidIntent;
+                } else if (isIOS) {
+                    window.location.href = gopayDeepLink;
+                    setTimeout(() => {
+                        window.open('https://gopay.co.id/', '_blank');
+                    }, 1500);
+                } else {
+                    window.open('https://gopay.co.id/', '_blank');
+                }
+                showToast(`Membuka GoPay untuk transfer Rp ${formattedAmount} ke ${targetNumber}...`, 'info');
+            }
         }
 
         function submitDonation() {
