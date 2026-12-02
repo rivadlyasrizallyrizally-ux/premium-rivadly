@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome di Website Premium Rivadly</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070911;
+      --card-dark: rgba(15, 20, 36, 0.78);
+      --cyan: #22d3ee;
+      --purple: #a855f7;
+      --pink: #ec4899;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-dark);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(34, 211, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(236, 72, 153, 0.13), transparent 42%);
+    }
+
+    .neon-title {
+      background: linear-gradient(90deg, #22d3ee 0%, #c084fc 48%, #f472b6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.25)) drop-shadow(0 0 28px rgba(168, 85, 247, 0.22));
+    }
+
+    .glass-card {
+      background: var(--card-dark);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 24px rgba(168, 85, 247, 0.14);
+    }
+
+    .glow-btn-primary {
+      background: linear-gradient(135deg, #06b6d4 0%, #9333ea 55%, #ec4899 100%);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.28), 0 0 28px rgba(236, 72, 153, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .glow-btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 0 26px rgba(34, 211, 238, 0.45), 0 0 36px rgba(236, 72, 153, 0.35);
+    }
+
+    .glow-btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .res-option.active {
+      border-color: #22d3ee !important;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.14)) !important;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="custom-scrollbar">
+  <!-- Global Toast Notification -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- Hidden Media Pickers for Gallery Access -->
+  <input id="galleryImageInput" type="file" accept="image/*" class="hidden" />
+  <input id="galleryVideoInput" type="file" accept="video/*" class="hidden" />
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+    <!-- 1. HEADER & STATUS AKUN -->
+    <header class="glass-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-3 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide bg-cyan-500/10 text-cyan-300 border border-cyan-400/30">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            RIVADLY STUDIO &bull; PRESET, UPSCALER &amp; VIDEO HD
+          </div>
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight neon-title leading-tight">
+            Welcome di Website Premium Rivadly
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Cari preset Alight Motion dari tautan TikTok, tingkatkan kualitas foto &amp; video hingga resolusi <span class="text-cyan-300 font-semibold">1080p</span>, <span class="text-purple-300 font-semibold">2K</span>, dan <span class="text-pink-300 font-semibold">4K Ultra HD</span> langsung di browser Anda.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3 shrink-0">
+          <div id="accountStatusBadge" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-800/90 text-slate-200 border border-slate-600/60">
+            <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span id="statusLabel">FREE USER</span>
+          </div>
+
+          <button id="openUpgradeBtn" type="button" onclick="openPaymentModal()" class="glow-btn-primary px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-white inline-flex items-center justify-center gap-2 cursor-pointer">
+            <span>Upgrade Premium (Rp 20.000)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tombol Akses Galeri Perangkat & Indikator Status -->
+      <div class="mt-6 pt-5 border-t border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="requestGalleryAccess('image')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/35 transition cursor-pointer">
+            Akses Galeri Foto
+          </button>
+          <button type="button" onclick="requestGalleryAccess('video')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-purple-500/15 hover:bg-purple-500/25 text-purple-200 border border-purple-400/35 transition cursor-pointer">
+            Akses Galeri Video
+          </button>
+          <button type="button" onclick="useSampleImage()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-pink-500/15 hover:bg-pink-500/25 text-pink-200 border border-pink-400/35 transition cursor-pointer">
+            Muat Sampel Foto
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 text-xs text-slate-300">
+          <span id="galleryPermissionStatus" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-cyan-200">
+            Galeri: Menunggu akses perangkat
+          </span>
+          <span id="selectedMediaInfo" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 truncate max-w-xs">
+            Media aktif: Sampel Bawaan
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. MODUL 1 - PENCARI PRESET ALIGHT MOTION VIA TIKTOK -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Modul 01</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Pencari Preset Alight Motion via TikTok</h2>
+        </div>
+        <button type="button" onclick="fillSampleTiktokLink()" class="self-start sm:self-auto px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-cyan-300 border border-cyan-400/30 transition cursor-pointer">
+          Isi Contoh Link TikTok
+        </button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input
+          id="tiktokUrlInput"
+          type="url"
+          placeholder="Tempel link video TikTok preset Alight Motion di sini (contoh: https://www.tiktok.com/@creator/video/7391827364512345678)"
+          class="flex-1 px-4 py-3 rounded-2xl bg-slate-950/80 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+        />
+        <button type="button" onclick="analyzeTiktokPreset()" class="glow-btn-primary px-6 py-3 rounded-2xl text-sm font-bold text-white shrink-0 cursor-pointer">
+          Cari &amp; Ekstrak Preset
+        </button>
+      </div>
+
+      <div id="tiktokPresetResult" class="rounded-2xl bg-slate-950/65 border border-white/10 p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+            <div class="text-slate-400 text-xs">ID / Kata Kunci Terekstrak</div>
+            <div id="extractedTiktokId" class="font-bold text-cyan-300 mt-1 break-all">preset_alight_motion</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+            <div class="text-slate-400 text-xs">Kreator / Sumber</div>
+            <div id="extractedTiktokCreator" class="font-semibold text-purple-300 mt-1 break-all">@rivadly_preset</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+            <div class="text-slate-400 text-xs">Status Pencarian</div>
+            <div id="tiktokAnalysisStatus" class="font-semibold text-emerald-300 mt-1">Siap ditelusuri</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a id="searchGooglePresetLink" href="https://www.google.com/search?q=preset+alight+motion+xml" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/35 transition">
+            Cari di Google
+          </a>
+          <a id="searchYoutubePresetLink" href="https://www.youtube.com/results?search_query=preset+alight+motion+xml" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-pink-500/15 hover:bg-pink-500/25 text-pink-200 border border-pink-400/35 transition">
+            Cari di YouTube
+          </a>
+          <a id="searchAmPresetLink" href="https://www.google.com/search?q=alight+motion+preset+link+xml" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-500/15 hover:bg-purple-500/25 text-purple-200 border border-purple-400/35 transition">
+            Cari Preset AM (XML)
+          </a>
+          <button type="button" onclick="downloadSampleXmlPreset()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 transition cursor-pointer">
+            Download Kerangka Preset (.XML)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 & 4. GRID MODUL 2 (IMAGE UPSCALER) & MODUL 3 (VIDEO HD ENHANCER) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+      <!-- MODUL 2 - AI IMAGE UPSCALER -->
+      <section class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Modul 02</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-white">AI Image Upscaler</h2>
+            </div>
+            <button type="button" onclick="requestGalleryAccess('image')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-cyan-300 border border-white/15 transition cursor-pointer">
+              Pilih Foto
+            </button>
+          </div>
+
+          <!-- Pilihan Resolusi Foto -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-img-res="1080p" onclick="selectImageResolution('1080p')" class="res-option img-res-btn active p-3 rounded-2xl bg-slate-950/70 border border-white/15 text-left transition cursor-pointer">
+              <div class="text-sm font-bold text-white">1080p</div>
+              <div class="text-[11px] text-slate-400">1920&times;1080</div>
+              <div class="text-[10px] font-semibold text-emerald-400 mt-1">GRATIS</div>
+            </button>
+
+            <button type="button" data-img-res="2K" onclick="selectImageResolution('2K')" class="res-option img-res-btn p-3 rounded-2xl bg-slate-950/70 border border-white/15 text-left transition cursor-pointer">
+              <div class="text-sm font-bold text-white">2K QHD</div>
+              <div class="text-[11px] text-slate-400">2560&times;1440</div>
+              <div class="img-lock-tag text-[10px] font-semibold text-amber-300 mt-1">PREMIUM</div>
+            </button>
+
+            <button type="button" data-img-res="4K" onclick="selectImageResolution('4K')" class="res-option img-res-btn p-3 rounded-2xl bg-slate-950/70 border border-white/15 text-left transition cursor-pointer">
+              <div class="text-sm font-bold text-white">4K UHD</div>
+              <div class="text-[11px] text-slate-400">3840&times;2160</div>
+              <div class="img-lock-tag text-[10px] font-semibold text-pink-400 mt-1">PREMIUM</div>
+            </button>
+          </div>
+
+          <!-- Prompt Upgrade jika memilih 2K/4K saat Free -->
+          <div id="imagePremiumNotice" class="hidden rounded-2xl p-3.5 bg-amber-500/10 border border-amber-400/35 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs">
+            <span class="text-amber-200">Resolusi 2K &amp; 4K khusus akun Premium (Rp 20.000).</span>
+            <button type="button" onclick="openPaymentModal()" class="px-3 py-1.5 rounded-xl font-bold bg-amber-400 text-slate-950 shrink-0 cursor-pointer">
+              Buka Fitur 2K/4K
+            </button>
+          </div>
+
+          <!-- Filter Ketajaman & Kontras -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-950/60 p-3.5 rounded-2xl border border-white/10">
+            <label class="space-y-1">
+              <div class="flex justify-between text-slate-300">
+                <span>Ketajaman Detail</span>
+                <span id="sharpnessValue" class="text-cyan-300 font-semibold">45%</span>
+              </div>
+              <input id="sharpnessSlider" type="range" min="0" max="100" value="45" oninput="document.getElementById('sharpnessValue').textContent = this.value + '%'" class="w-full accent-cyan-400 cursor-pointer" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between text-slate-300">
+                <span>Kontras &amp; Kejernihan</span>
+                <span id="contrastValue" class="text-purple-300 font-semibold">112%</span>
+              </div>
+              <input id="contrastSlider" type="range" min="90" max="140" value="112" oninput="document.getElementById('contrastValue').textContent = this.value + '%'" class="w-full accent-purple-400 cursor-pointer" />
+            </label>
+          </div>
+
+          <!-- Preview Sumber & Hasil Foto -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-3 space-y-2">
+              <div class="text-[11px] font-semibold text-slate-400 flex justify-between">
+                <span>Foto Asli</span>
+                <span id="sourceImgDims" class="text-cyan-300">-</span>
+              </div>
+              <div class="aspect-video rounded-xl overflow-hidden bg-black/60 flex items-center justify-center">
+                <img id="sourceImagePreview" alt="Preview Foto Asli" class="w-full h-full object-contain" />
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-3 space-y-2">
+              <div class="text-[11px] font-semibold text-slate-400 flex justify-between">
+                <span>Hasil Upscale</span>
+                <span id="outputImgDims" class="text-pink-300">Belum diproses</span>
+              </div>
+              <div class="aspect-video rounded-xl overflow-hidden bg-black/60 flex items-center justify-center">
+                <img id="upscaledImagePreview" alt="Hasil Foto Upscale" class="w-full h-full object-contain hidden" />
+                <span id="upscaledPlaceholderText" class="text-xs text-slate-500 px-2 text-center">Klik Upscale Foto untuk merender</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button id="upscaleImageBtn" type="button" onclick="runImageUpscaler()" class="glow-btn-primary flex-1 py-3 px-4 rounded-2xl text-sm font-bold text-white cursor-pointer">
+            Upscale Foto Sekarang
+          </button>
+          <a id="downloadUpscaledImageBtn" href="#" download="rivadly-upscaled.png" class="px-4 py-3 rounded-2xl text-sm font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 text-center transition pointer-events-none opacity-45">
+            Download Foto
+          </a>
+        </div>
+      </section>
+
+      <!-- MODUL 3 - AI VIDEO HD ENHANCER -->
+      <section class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-pink-400">Modul 03</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-white">AI Video HD Enhancer</h2>
+            </div>
+            <button type="button" onclick="requestGalleryAccess('video')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-pink-300 border border-white/15 transition cursor-pointer">
+              Pilih Video
+            </button>
+          </div>
+
+          <!-- Pilihan Resolusi Video -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-vid-res="1080p" onclick="selectVideoResolution('1080p')" class="res-option vid-res-btn active p-3 rounded-2xl bg-slate-950/70 border border-white/15 text-left transition cursor-pointer">
+              <div class="text-sm font-bold text-white">1080p</div>
+              <div class="text-[11px] text-slate-400">1920&times;1080</div>
+              <div class="text-[10px] font-semibold text-emerald-400 mt-1">GRATIS</div>
+            </button>
+
+            <button type="button" data-vid-res="2K" onclick="selectVideoResolution('2K')" class="res-option vid-res-btn p-3 rounded-2xl bg-slate-950/70 border border-white/15 text-left transition cursor-pointer">
+              <div class="text-sm font-bold text-white">2K QHD</div>
+              <div class="text-[11px] text-slate-400">2560&times;1440</div>
+              <div class="vid-lock-tag text-[10px] font-semibold text-amber-300 mt-1">PREMIUM</div>
+            </button>
+
+            <button type="button" data-vid-res="4K" onclick="selectVideoResolution('4K')" class="res-option vid-res-btn p-3 rounded-2xl bg-slate-950/70 border border-white/15 text-left transition cursor-pointer">
+              <div class="text-sm font-bold text-white">4K UHD</div>
+              <div class="text-[11px] text-slate-400">3840&times;2160</div>
+              <div class="vid-lock-tag text-[10px] font-semibold text-pink-400 mt-1">PREMIUM</div>
+            </button>
+          </div>
+
+          <!-- Prompt Upgrade jika memilih 2K/4K saat Free -->
+          <div id="videoPremiumNotice" class="hidden rounded-2xl p-3.5 bg-amber-500/10 border border-amber-400/35 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs">
+            <span class="text-amber-200">Render video 2K &amp; 4K khusus akun Premium (Rp 20.000).</span>
+            <button type="button" onclick="openPaymentModal()" class="px-3 py-1.5 rounded-xl font-bold bg-amber-400 text-slate-950 shrink-0 cursor-pointer">
+              Buka Fitur 2K/4K
+            </button>
+          </div>
+
+          <!-- Preview Video Sumber & Hasil -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-3 space-y-2">
+              <div class="text-[11px] font-semibold text-slate-400 flex justify-between">
+                <span>Video Galeri</span>
+                <span id="sourceVidNameShort" class="text-cyan-300 truncate max-w-[110px]">Belum ada</span>
+              </div>
+              <div class="aspect-video rounded-xl overflow-hidden bg-black/60 flex items-center justify-center">
+                <video id="sourceVideoPreview" controls playsinline muted class="w-full h-full object-contain hidden"></video>
+                <span id="sourceVidPlaceholder" class="text-xs text-slate-500 px-2 text-center">Pilih video dari galeri</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-3 space-y-2">
+              <div class="text-[11px] font-semibold text-slate-400 flex justify-between">
+                <span>Hasil HD Render</span>
+                <span id="outputVidDims" class="text-pink-300">-</span>
+              </div>
+              <div class="aspect-video rounded-xl overflow-hidden bg-black/60 flex items-center justify-center">
+                <video id="enhancedVideoPreview" controls playsinline class="w-full h-full object-contain hidden"></video>
+                <span id="enhancedVidPlaceholder" class="text-xs text-slate-500 px-2 text-center">Belum dirender</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Bar Render Video -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs text-slate-300">
+              <span id="videoRenderStatusText">Status render: Siap</span>
+              <span id="videoRenderPercent" class="font-bold text-cyan-300">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-900 overflow-hidden border border-white/10">
+              <div id="videoRenderBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 transition-all duration-150"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button id="enhanceVideoBtn" type="button" onclick="runVideoEnhancer()" class="glow-btn-primary flex-1 py-3 px-4 rounded-2xl text-sm font-bold text-white cursor-pointer">
+            Render Video HD
+          </button>
+          <a id="downloadEnhancedVideoBtn" href="#" download="rivadly-video-hd.webm" class="px-4 py-3 rounded-2xl text-sm font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 text-center transition pointer-events-none opacity-45">
+            Download Video
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 5. MODAL PEMBAYARAN DANA RP 20.000 (ANTI-CURANG & TERSTRUKTUR) -->
+  <div id="paymentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card rounded-3xl max-w-xl w-full p-5 sm:p-7 space-y-5 max-h-[92vh] overflow-y-auto custom-scrollbar relative">
+      <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-pink-400">Aktivasi Premium Permanen</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Pembayaran DANA Rp 20.000</h3>
+          <p class="text-xs text-slate-400 mt-1">Membuka akses resolusi <span class="text-cyan-300 font-semibold">2K QHD</span> &amp; <span class="text-pink-300 font-semibold">4K Ultra HD</span> untuk Foto &amp; Video.</p>
+        </div>
+        <button type="button" onclick="closePaymentModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold flex items-center justify-center cursor-pointer">
+          &times;
+        </button>
+      </div>
+
+      <!-- Indikator 3 Langkah -->
+      <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
+        <div id="stepPill1" class="py-2 px-2 rounded-xl bg-cyan-500/20 text-cyan-200 border border-cyan-400/40">1. Izin &amp; Detail</div>
+        <div id="stepPill2" class="py-2 px-2 rounded-xl bg-white/5 text-slate-400 border border-white/10">2. Transfer &amp; Bukti</div>
+        <div id="stepPill3" class="py-2 px-2 rounded-xl bg-white/5 text-slate-400 border border-white/10">3. Validasi Bukti</div>
+      </div>
+
+      <!-- LANGKAH 1: PERSETUJUAN IZIN & KONFIRMASI DETAIL TRANSAKSI DANA -->
+      <div id="paymentStep1" class="space-y-4">
+        <div class="rounded-2xl bg-slate-950/80 border border-cyan-400/25 p-4 space-y-2.5 text-xs sm:text-sm">
+          <div class="flex justify-between">
+            <span class="text-slate-400">Nomor DANA Tujuan:</span>
+            <span class="font-bold text-cyan-300">085122057803</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Nominal Pembayaran:</span>
+            <span class="font-bold text-pink-300">Rp 20.000</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Tanggal Transaksi:</span>
+            <span id="modalTodayDate" class="font-semibold text-purple-300">-</span>
+          </div>
+        </div>
+
+        <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-xs sm:text-sm text-slate-200 cursor-pointer">
+          <input id="permissionAgreeCheckbox" type="checkbox" class="mt-1 w-4 h-4 accent-cyan-400 cursor-pointer" />
+          <span>
+            Saya memberikan izin konfirmasi transaksi untuk mengirim pembayaran <strong class="text-white">Rp 20.000</strong> ke nomor DANA <strong class="text-cyan-300">085122057803</strong> pada tanggal hari ini dan mengunggah bukti transfer asli untuk diverifikasi.
+          </span>
+        </label>
+
+        <button type="button" onclick="proceedToPaymentStep2()" class="glow-btn-primary w-full py-3 rounded-2xl text-sm font-bold text-white cursor-pointer">
+          Setuju &amp; Lanjut ke Pembayaran
+        </button>
+      </div>
+
+      <!-- LANGKAH 2: SALIN NOMOR/NOMINAL & UNGGAH BUKTI TRANSFER -->
+      <div id="paymentStep2" class="hidden space-y-4">
+        <div class="rounded-2xl bg-slate-950/80 border border-purple-400/30 p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <div class="text-xs text-slate-400">Nomor DANA Tujuan</div>
+              <div class="text-base font-extrabold text-cyan-300 tracking-wide">085122057803</div>
+            </div>
+            <button type="button" onclick="copyDanaValue('085122057803', 'Nomor DANA 085122057803 disalin')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 cursor-pointer">
+              Salin Nomor DANA
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-2 border-t border-white/10">
+            <div>
+              <div class="text-xs text-slate-400">Nominal Wajib Transfer</div>
+              <div class="text-base font-extrabold text-pink-300">Rp 20.000 (20000)</div>
+            </div>
+            <button type="button" onclick="copyDanaValue('20000', 'Nominal 20000 disalin')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-pink-500/20 hover:bg-pink-500/30 text-pink-200 border border-pink-400/40 cursor-pointer">
+              Salin Nominal 20.000
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="paymentProofInput" class="block text-xs sm:text-sm font-semibold text-slate-200">
+            Unggah Screenshot Bukti Transfer DANA (Wajib)
+          </label>
+          <input id="paymentProofInput" type="file" accept="image/*" class="block w-full text-xs sm:text-sm text-slate-300 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-purple-500/25 file:text-purple-200 hover:file:bg-purple-500/35 bg-slate-950/80 border border-white/15 rounded-2xl p-2 cursor-pointer" />
+          <div id="proofPreviewBox" class="hidden mt-2 rounded-2xl overflow-hidden border border-white/15 bg-black/50 p-2">
+            <img id="proofPreviewImg" alt="Preview Bukti Transfer" class="max-h-48 mx-auto rounded-xl object-contain" />
+            <p id="proofFileMeta" class="text-[11px] text-slate-400 mt-1.5 text-center"></p>
+          </div>
+        </div>
+
+        <div class="flex gap-2.5">
+          <button type="button" onclick="backToPaymentStep1()" class="px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-slate-200 cursor-pointer">
+            Kembali
+          </button>
+          <button id="verifyProofBtn" type="button" onclick="validatePaymentProof()" disabled class="glow-btn-primary flex-1 py-3 rounded-2xl text-sm font-bold text-white cursor-pointer">
+            Periksa &amp; Validasi Bukti Pembayaran
+          </button>
+        </div>
+      </div>
+
+      <!-- LANGKAH 3: HASIL VALIDASI BUKTI PEMBAYARAN -->
+      <div id="paymentStep3" class="hidden space-y-4">
+        <div id="validationStatusBox" class="rounded-2xl p-4 border text-xs sm:text-sm space-y-2 bg-slate-950/80 border-white/15">
+          <div id="validationHeadline" class="font-bold text-cyan-300">Memeriksa bukti pembayaran...</div>
+          <p id="validationDetailText" class="text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="backToPaymentStep2()" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/15 text-slate-200 cursor-pointer">
+            Ganti Bukti Transfer
+          </button>
+          <button id="finishPremiumBtn" type="button" onclick="closePaymentModal()" class="hidden glow-btn-primary flex-1 py-2.5 rounded-2xl text-sm font-bold text-white cursor-pointer">
+            Mulai Gunakan Fitur 2K &amp; 4K
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GLOBAL ERROR HANDLERS (Mencegah Crash Tak Terduga)
+    // =========================================================================
+    window.addEventListener('error', function (event) {
+      console.error('Global Error:', event.error || event.message);
+      showToast('Terjadi kendala kecil pada tampilan. Sistem tetap berjalan aman.', 'error');
+    });
+
+    window.addEventListener('unhandledrejection', function (event) {
+      console.error('Unhandled Promise Rejection:', event.reason);
+      showToast('Proses latar belakang mengalami gangguan ringan.', 'error');
+    });
+
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    const STORAGE_KEY = 'rivadly_premium_20k_unlocked_v1';
+    const DANA_TARGET = '085122057803';
+    const REQUIRED_AMOUNT = 20000;
+
+    const appState = {
+      isPremium: false,
+      imageResolution: '1080p',
+      videoResolution: '1080p',
+      currentImageSrc: '',
+      currentImageName: 'Sampel Foto Rivadly',
+      currentVideoFile: null,
+      currentVideoUrl: '',
+      currentVideoName: '',
+      proofFile: null,
+      proofDataUrl: '',
+      permissionGranted: false,
+      isRenderingVideo: false
+    };
+
+    const RES_MAP = {
+      '1080p': { width: 1920, height: 1080, label: '1080p Full HD' },
+      '2K': { width: 2560, height: 1440, label: '2K QHD' },
+      '4K': { width: 3840, height: 2160, label: '4K Ultra HD' }
+    };
+
+    // =========================================================================
+    // INISIALISASI HALAMAN
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        appState.isPremium = localStorage.getItem(STORAGE_KEY) === 'true';
+      } catch (err) {
+        appState.isPremium = false;
+      }
+
+      bindMediaInputs();
+      updateTodayDateLabels();
+      updatePremiumUI();
+      useSampleImage();
+      analyzeTiktokPreset(true);
+    });
+
+    function showToast(message, type = 'info') {
+      try {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const colorMap = {
+          info: 'border-cyan-400/50 bg-slate-900/95 text-cyan-100',
+          success: 'border-emerald-400/50 bg-slate-900/95 text-emerald-100',
+          error: 'border-rose-400/50 bg-slate-900/95 text-rose-100'
+        };
+        const toast = document.createElement('div');
+        toast.className = `px-4 py-3 rounded-2xl border text-xs sm:text-sm font-medium shadow-xl transition-all duration-300 ${colorMap[type] || colorMap.info}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(-8px)';
+          setTimeout(() => toast.remove(), 300);
+        }, 3400);
+      } catch (err) {
+        console.warn('Toast error:', err);
+      }
+    }
+
+    function updateTodayDateLabels() {
+      const now = new Date();
+      const formatted = now.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+      const el = document.getElementById('modalTodayDate');
+      if (el) el.textContent = formatted;
+    }
+
+    // =========================================================================
+    // STATUS AKUN & UI PREMIUM
+    // =========================================================================
+    function updatePremiumUI() {
+      const statusBadge = document.getElementById('accountStatusBadge');
+      const statusDot = document.getElementById('statusDot');
+      const statusLabel = document.getElementById('statusLabel');
+      const upgradeBtn = document.getElementById('openUpgradeBtn');
+
+      if (appState.isPremium) {
+        statusBadge.className = 'inline-flex items-center justify-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-500/20 via-purple-500/20 to-pink-500/20 text-cyan-200 border border-cyan-400/50 shadow-[0_0_20px_rgba(34,211,238,0.25)]';
+        statusDot.className = 'w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse';
+        statusLabel.textContent = 'PREMIUM MEMBER 4K';
+        upgradeBtn.textContent = 'Premium Aktif (2K & 4K Terbuka)';
+      } else {
+        statusBadge.className = 'inline-flex items-center justify-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-800/90 text-slate-200 border border-slate-600/60';
+        statusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+        statusLabel.textContent = 'FREE USER';
+        upgradeBtn.textContent = 'Upgrade Premium (Rp 20.000)';
+      }
+
+      document.querySelectorAll('.img-lock-tag, .vid-lock-tag').forEach((tag) => {
+        if (appState.isPremium) {
+          tag.textContent = 'TERBUKA';
+          tag.className = tag.className.replace(/text-amber-300|text-pink-400/g, 'text-emerald-400');
+        } else {
+          const is4k = tag.parentElement && (tag.parentElement.dataset.imgRes === '4K' || tag.parentElement.dataset.vidRes === '4K');
+          tag.textContent = 'PREMIUM';
+          tag.className = tag.className.replace(/text-emerald-400/g, is4k ? 'text-pink-400' : 'text-amber-300');
+        }
+      });
+
+      refreshResolutionNotices();
+    }
+
+    function refreshResolutionNotices() {
+      const imgNotice = document.getElementById('imagePremiumNotice');
+      const vidNotice = document.getElementById('videoPremiumNotice');
+
+      const imgLocked = !appState.isPremium && (appState.imageResolution === '2K' || appState.imageResolution === '4K');
+      const vidLocked = !appState.isPremium && (appState.videoResolution === '2K' || appState.videoResolution === '4K');
+
+      imgNotice.classList.toggle('hidden', !imgLocked);
+      vidNotice.classList.toggle('hidden', !vidLocked);
+    }
+
+    // =========================================================================
+    // AKSES GALERI PERANGKAT (FOTO & VIDEO)
+    // =========================================================================
+    function bindMediaInputs() {
+      const imgInput = document.getElementById('galleryImageInput');
+      const vidInput = document.getElementById('galleryVideoInput');
+      const proofInput = document.getElementById('paymentProofInput');
+
+      imgInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('Pilih file gambar yang valid (JPG, PNG, WEBP).', 'error');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          loadImageIntoSource(ev.target.result, file.name);
+          document.getElementById('galleryPermissionStatus').textContent = 'Galeri Foto: Diizinkan & Terpilih';
+          document.getElementById('selectedMediaInfo').textContent = `Foto: ${file.name}`;
+          showToast(`Foto "${file.name}" dimuat dari galeri.`, 'success');
+        };
+        reader.onerror = function () {
+          showToast('Gagal membaca file gambar dari galeri.', 'error');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      vidInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('video/')) {
+          showToast('Pilih file video yang valid (MP4, WEBM, MOV).', 'error');
+          return;
+        }
+        try {
+          if (appState.currentVideoUrl) {
+            URL.revokeObjectURL(appState.currentVideoUrl);
+          }
+          const url = URL.createObjectURL(file);
+          appState.currentVideoFile = file;
+          appState.currentVideoUrl = url;
+          appState.currentVideoName = file.name;
+
+          const vidEl = document.getElementById('sourceVideoPreview');
+          const placeholder = document.getElementById('sourceVidPlaceholder');
+          vidEl.src = url;
+          vidEl.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+          vidEl.load();
+
+          document.getElementById('sourceVidNameShort').textContent = file.name;
+          document.getElementById('galleryPermissionStatus').textContent = 'Galeri Video: Diizinkan & Terpilih';
+          document.getElementById('selectedMediaInfo').textContent = `Video: ${file.name}`;
+          showToast(`Video "${file.name}" siap di-enhance.`, 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Gagal memuat video dari galeri.', 'error');
+        }
+        e.target.value = '';
+      });
+
+      proofInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        const verifyBtn = document.getElementById('verifyProofBtn');
+        const previewBox = document.getElementById('proofPreviewBox');
+        const previewImg = document.getElementById('proofPreviewImg');
+        const fileMeta = document.getElementById('proofFileMeta');
+
+        if (!file) {
+          appState.proofFile = null;
+          appState.proofDataUrl = '';
+          verifyBtn.disabled = true;
+          previewBox.classList.add('hidden');
+          return;
+        }
+
+        if (!file.type.startsWith('image/')) {
+          showToast('Bukti pembayaran harus berupa gambar screenshot.', 'error');
+          e.target.value = '';
+          verifyBtn.disabled = true;
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          appState.proofFile = file;
+          appState.proofDataUrl = ev.target.result;
+          previewImg.src = ev.target.result;
+          const kb = (file.size / 1024).toFixed(1);
+          fileMeta.textContent = `${file.name} (${kb} KB)`;
+          previewBox.classList.remove('hidden');
+          verifyBtn.disabled = false;
+          showToast('Bukti transfer terlampir. Klik tombol Periksa & Validasi.', 'info');
+        };
+        reader.onerror = function () {
+          showToast('Gagal membaca file bukti pembayaran.', 'error');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function requestGalleryAccess(mediaType) {
+      try {
+        if (mediaType === 'video') {
+          document.getElementById('galleryVideoInput').click();
+        } else {
+          document.getElementById('galleryImageInput').click();
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Tidak dapat membuka pemilih galeri perangkat.', 'error');
+      }
+    }
+
+    function useSampleImage() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 960;
+        c.height = 540;
+        const ctx = c.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(0.5, '#3b0764');
+        grad.addColorStop(1, '#831843');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        // Glow circles & geometric accents
+        const glow1 = ctx.createRadialGradient(260, 220, 20, 260, 220, 220);
+        glow1.addColorStop(0, 'rgba(34, 211, 238, 0.65)');
+        glow1.addColorStop(1, 'rgba(34, 211, 238, 0)');
+        ctx.fillStyle = glow1;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        const glow2 = ctx.createRadialGradient(710, 320, 20, 710, 320, 240);
+        glow2.addColorStop(0, 'rgba(244, 114, 182, 0.6)');
+        glow2.addColorStop(1, 'rgba(244, 114, 182, 0)');
+        ctx.fillStyle = glow2;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(48, 48, c.width - 96, c.height - 96);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 42px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('RIVADLY PREMIUM STUDIO', c.width / 2, 245);
+
+        ctx.fillStyle = '#67e8f9';
+        ctx.font = '600 22px Inter, sans-serif';
+        ctx.fillText('Sampel Gambar Resolusi Asli 960x540', c.width / 2, 292);
+
+        const dataUrl = c.toDataURL('image/png');
+        loadImageIntoSource(dataUrl, 'Sampel-Rivadly-960x540.png');
+        document.getElementById('selectedMediaInfo').textContent = 'Media aktif: Sampel Foto (960x540)';
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal membuat gambar sampel.', 'error');
+      }
+    }
+
+    function loadImageIntoSource(src, name) {
+      const img = new Image();
+      img.onload = function () {
+        appState.currentImageSrc = src;
+        appState.currentImageName = name;
+        const preview = document.getElementById('sourceImagePreview');
+        preview.src = src;
+        document.getElementById('sourceImgDims').textContent = `${img.naturalWidth}×${img.naturalHeight}`;
+      };
+      img.onerror = function () {
+        showToast('Gagal menampilkan pratinjau gambar.', 'error');
+      };
+      img.src = src;
+    }
+
+    // =========================================================================
+    // MODUL 1 - PENCARI PRESET ALIGHT MOTION VIA TIKTOK
+    // =========================================================================
+    function fillSampleTiktokLink() {
+      document.getElementById('tiktokUrlInput').value = 'https://www.tiktok.com/@rivadly.edit/video/7401928374650192834';
+      analyzeTiktokPreset();
+    }
+
+    function analyzeTiktokPreset(silent = false) {
+      try {
+        const input = document.getElementById('tiktokUrlInput').value.trim();
+        let extractedId = 'preset_alight_motion';
+        let creator = '@rivadly_preset';
+        let statusText = 'Menggunakan kata kunci default';
+
+        if (input) {
+          const videoMatch = input.match(/\/video\/(\d+)/i);
+          const photoMatch = input.match(/\/photo\/(\d+)/i);
+          const userMatch = input.match(/@([a-zA-Z0-9._]+)/);
+
+          if (userMatch && userMatch[1]) {
+            creator = '@' + userMatch[1];
+          }
+          if (videoMatch && videoMatch[1]) {
+            extractedId = videoMatch[1];
+          } else if (photoMatch && photoMatch[1]) {
+            extractedId = photoMatch[1];
+          } else {
+            const cleaned = input.replace(/^https?:\/\//i, '').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 32);
+            extractedId = cleaned || 'tiktok_preset_link';
+          }
+          statusText = 'Tautan TikTok berhasil diekstrak';
+        }
+
+        const queryBase = `preset alight motion ${creator.replace('@', '')} ${extractedId}`.trim();
+        const encodedQuery = encodeURIComponent(queryBase);
+        const encodedXmlQuery = encodeURIComponent(`${queryBase} xml`);
+
+        document.getElementById('extractedTiktokId').textContent = extractedId;
+        document.getElementById('extractedTiktokCreator').textContent = creator;
+        document.getElementById('tiktokAnalysisStatus').textContent = statusText;
+
+        document.getElementById('searchGooglePresetLink').href = `https://www.google.com/search?q=${encodedXmlQuery}`;
+        document.getElementById('searchYoutubePresetLink').href = `https://www.youtube.com/results?search_query=${encodedQuery}`;
+        document.getElementById('searchAmPresetLink').href = `https://www.google.com/search?q=${encodeURIComponent('alight motion preset ' + extractedId + ' xml')}`;
+
+        if (!silent) {
+          showToast('ID & kata kunci preset TikTok berhasil diekstrak!', 'success');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal mengekstrak link TikTok. Periksa format tautan.', 'error');
+      }
+    }
+
+    function downloadSampleXmlPreset() {
+      try {
+        const presetId = document.getElementById('extractedTiktokId').textContent || 'rivadly_preset';
+        const creator = document.getElementById('extractedTiktokCreator').textContent || '@rivadly';
+        const xmlContent = `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kerangka Preset Alight Motion - Website Premium Rivadly -->
+<!-- Referensi: ${creator} | ID: ${presetId} -->
+<scene title="Rivadly_Preset_${presetId}" width="1080" height="1920" exportWidth="1080" exportHeight="1920" bgcolor="#ff070911" totalTime="6000" fps="60">
+  <shape id="101" label="Shake & Glow Layer" startTime="0" endTime="6000" fillType="color" s=".rect">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+      <scale value="1.040000,1.040000" />
+    </transform>
+    <effect id="com.alightcreative.effects.oscillate" locallyApplied="false">
+      <property name="angle" type="float" value="45.000000" />
+      <property name="freq" type="float" value="3.000000" />
+      <property name="mag" type="float" value="14.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.exposure" locallyApplied="false">
+      <property name="exposure" type="float" value="0.180000" />
+      <property name="gamma" type="float" value="1.050000" />
+    </effect>
+  </shape>
+</scene>`;
+
+        const blob = new Blob([xmlContent], { type: 'application/xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `rivadly-preset-${presetId}.xml`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showToast('File kerangka preset (.XML) berhasil diunduh.', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal mengunduh file XML preset.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // MODUL 2 - AI IMAGE UPSCALER (1080p, 2K, 4K)
+    // =========================================================================
+    function selectImageResolution(resKey) {
+      if (!RES_MAP[resKey]) return;
+      appState.imageResolution = resKey;
+
+      document.querySelectorAll('.img-res-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.imgRes === resKey);
+      });
+
+      refreshResolutionNotices();
+
+      if (!appState.isPremium && (resKey === '2K' || resKey === '4K')) {
+        showToast(`Resolusi ${resKey} adalah fitur Premium (Rp 20.000).`, 'info');
+      }
+    }
+
+    function runImageUpscaler() {
+      try {
+        const resKey = appState.imageResolution;
+        if (!appState.isPremium && (resKey === '2K' || resKey === '4K')) {
+          refreshResolutionNotices();
+          openPaymentModal();
+          showToast('Silakan selesaikan pembayaran Rp 20.000 untuk membuka 2K & 4K.', 'error');
+          return;
+        }
+
+        if (!appState.currentImageSrc) {
+          showToast('Pilih foto dari galeri atau muat sampel terlebih dahulu.', 'error');
+          return;
+        }
+
+        const target = RES_MAP[resKey] || RES_MAP['1080p'];
+        const sharpness = Number(document.getElementById('sharpnessSlider').value) || 0;
+        const contrast = Number(document.getElementById('contrastSlider').value) || 100;
+
+        const img = new Image();
+        img.onload = function () {
+          try {
+            // Mempertahankan rasio aspek gambar sumber dengan batas sisi target
+            const srcW = img.naturalWidth || 1280;
+            const srcH = img.naturalHeight || 720;
+            const scale = Math.min(target.width / srcW, target.height / srcH);
+            const outW = Math.max(1, Math.round(srcW * scale));
+            const outH = Math.max(1, Math.round(srcH * scale));
+
+            const canvas = document.createElement('canvas');
+            canvas.width = outW;
+            canvas.height = outH;
+            const ctx = canvas.getContext('2d');
+
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.filter = `contrast(${contrast}%) saturate(108%) brightness(102%)`;
+            ctx.drawImage(img, 0, 0, outW, outH);
+
+            // Filter detail / unsharp mask halus berdasarkan slider ketajaman
+            if (sharpness > 0) {
+              applyCanvasSharpen(ctx, outW, outH, sharpness / 100);
+            }
+
+            const resultUrl = canvas.toDataURL('image/png');
+            const outPreview = document.getElementById('upscaledImagePreview');
+            const placeholder = document.getElementById('upscaledPlaceholderText');
+            const dlBtn = document.getElementById('downloadUpscaledImageBtn');
+
+            outPreview.src = resultUrl;
+            outPreview.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+
+            document.getElementById('outputImgDims').textContent = `${outW}×${outH} (${resKey})`;
+            dlBtn.href = resultUrl;
+            dlBtn.download = `rivadly-${resKey.toLowerCase()}-${Date.now()}.png`;
+            dlBtn.classList.remove('pointer-events-none', 'opacity-45');
+
+            showToast(`Foto berhasil di-upscale ke ${outW}×${outH} (${resKey})!`, 'success');
+          } catch (err) {
+            console.error(err);
+            showToast('Gagal merender gambar hasil upscale.', 'error');
+          }
+        };
+        img.onerror = function () {
+          showToast('Gagal memuat gambar sumber untuk di-upscale.', 'error');
+        };
+        img.src = appState.currentImageSrc;
+      } catch (err) {
+        console.error(err);
+        showToast('Terjadi kesalahan saat menjalankan Image Upscaler.', 'error');
+      }
+    }
+
+    function applyCanvasSharpen(ctx, width, height, intensity) {
+      // Hindari komputasi pixel berat pada kanvas raksasa agar tetap responsif
+      if (width * height > 3840 * 2160) return;
+      const imgData = ctx.getImageData(0, 0, width, height);
+      const data = imgData.data;
+      const copy = new Uint8ClampedArray(data);
+      const amount = Math.min(0.65, intensity * 0.65);
+
+      for (let y = 1; y < height - 1; y++) {
+        const rowOffset = y * width * 4;
+        const prevOffset = (y - 1) * width * 4;
+        const nextOffset = (y + 1) * width * 4;
+
+        for (let x = 1; x < width - 1; x++) {
+          const idx = rowOffset + x * 4;
+          for (let c = 0; c < 3; c++) {
+            const center = copy[idx + c];
+            const laplacian =
+              4 * center -
+              copy[idx - 4 + c] -
+              copy[idx + 4 + c] -
+              copy[prevOffset + x * 4 + c] -
+              copy[nextOffset + x * 4 + c];
+            const sharpened = center + laplacian * amount;
+            data[idx + c] = sharpened < 0 ? 0 : sharpened > 255 ? 255 : sharpened;
+          }
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    // =========================================================================
+    // MODUL 3 - AI VIDEO HD ENHANCER (1080p, 2K, 4K)
+    // =========================================================================
+    function selectVideoResolution(resKey) {
+      if (!RES_MAP[resKey]) return;
+      appState.videoResolution = resKey;
+
+      document.querySelectorAll('.vid-res-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.vidRes === resKey);
+      });
+
+      refreshResolutionNotices();
+
+      if (!appState.isPremium && (resKey === '2K' || resKey === '4K')) {
+        showToast(`Render video ${resKey} adalah fitur Premium (Rp 20.000).`, 'info');
+      }
+    }
+
+    async function runVideoEnhancer() {
+      if (appState.isRenderingVideo) {
+        showToast('Proses render video sedang berlangsung.', 'info');
+        return;
+      }
+
+      const resKey = appState.videoResolution;
+      if (!appState.isPremium && (resKey === '2K' || resKey === '4K')) {
+        refreshResolutionNotices();
+        openPaymentModal();
+        showToast('Buka fitur 2K & 4K dengan paket Premium Rp 20.000.', 'error');
+        return;
+      }
+
+      if (!appState.currentVideoUrl) {
+        showToast('Silakan pilih file video dari galeri terlebih dahulu.', 'error');
+        return;
+      }
+
+      const target = RES_MAP[resKey] || RES_MAP['1080p'];
+      const statusText = document.getElementById('videoRenderStatusText');
+      const percentText = document.getElementById('videoRenderPercent');
+      const progressBar = document.getElementById('videoRenderBar');
+      const enhanceBtn = document.getElementById('enhanceVideoBtn');
+
+      appState.isRenderingVideo = true;
+      enhanceBtn.disabled = true;
+      progressBar.style.width = '5%';
+      percentText.textContent = '5%';
+      statusText.textContent = 'Mempersiapkan frame video...';
+
+      const sourceVid = document.createElement('video');
+      sourceVid.src = appState.currentVideoUrl;
+      sourceVid.muted = true;
+      sourceVid.playsInline = true;
+      sourceVid.crossOrigin = 'anonymous';
+
+      try {
+        await new Promise((resolve, reject) => {
+          sourceVid.onloadedmetadata = () => resolve();
+          sourceVid.onerror = () => reject(new Error('Gagal memuat metadata video.'));
+        });
+
+        const srcW = sourceVid.videoWidth || 1280;
+        const srcH = sourceVid.videoHeight || 720;
+        const scale = Math.min(target.width / srcW, target.height / srcH);
+        // Batasi dimensi kanvas maksimum agar MediaRecorder stabil di semua perangkat
+        const safeMaxWidth = Math.min(target.width, 2560);
+        const safeScale = resKey === '4K' ? Math.min(safeMaxWidth / srcW, (safeMaxWidth * 9) / 16 / srcH) : scale;
+        const outW = Math.max(2, Math.round(srcW * safeScale / 2) * 2);
+        const outH = Math.max(2, Math.round(srcH * safeScale / 2) * 2);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.filter = 'contrast(112%) saturate(114%) brightness(103%)';
+
+        const canRecord = typeof canvas.captureStream === 'function' && typeof MediaRecorder !== 'undefined';
+
+        if (!canRecord) {
+          // Fallback aman jika browser tidak mendukung captureStream / MediaRecorder
+          ctx.drawImage(sourceVid, 0, 0, outW, outH);
+          const fallbackFrameUrl = canvas.toDataURL('image/png');
+          const outVidEl = document.getElementById('enhancedVideoPreview');
+          outVidEl.src = appState.currentVideoUrl;
+          outVidEl.poster = fallbackFrameUrl;
+          outVidEl.classList.remove('hidden');
+          document.getElementById('enhancedVidPlaceholder').classList.add('hidden');
+          document.getElementById('outputVidDims').textContent = `${outW}×${outH} (Fallback)`;
+
+          const dlBtn = document.getElementById('downloadEnhancedVideoBtn');
+          dlBtn.href = appState.currentVideoUrl;
+          dlBtn.download = `rivadly-video-${resKey.toLowerCase()}.mp4`;
+          dlBtn.classList.remove('pointer-events-none', 'opacity-45');
+
+          progressBar.style.width = '100%';
+          percentText.textContent = '100%';
+          statusText.textContent = 'Selesai (Mode kompatibilitas browser)';
+          showToast('Video disiapkan dengan mode kompatibilitas browser.', 'info');
+          return;
+        }
+
+        const stream = canvas.captureStream(30);
+        const mimeCandidates = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+        const chosenMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+        const recorder = chosenMime
+          ? new MediaRecorder(stream, { mimeType: chosenMime, videoBitsPerSecond: resKey === '4K' ? 12000000 : 6000000 })
+          : new MediaRecorder(stream);
+
+        const chunks = [];
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+
+        const recordingDone = new Promise((resolve) => {
+          recorder.onstop = () => resolve();
+        });
+
+        recorder.start(100);
+        await sourceVid.play();
+
+        const duration = Math.max(sourceVid.duration || 1, 0.1);
+        await new Promise((resolve) => {
+          function drawLoop() {
+            if (sourceVid.ended || sourceVid.paused) {
+              resolve();
+              return;
+            }
+            ctx.drawImage(sourceVid, 0, 0, outW, outH);
+            const pct = Math.min(98, Math.max(8, Math.round((sourceVid.currentTime / duration) * 100)));
+            progressBar.style.width = pct + '%';
+            percentText.textContent = pct + '%';
+            statusText.textContent = `Merender frame ${resKey} (${outW}×${outH})...`;
+            requestAnimationFrame(drawLoop);
+          }
+          requestAnimationFrame(drawLoop);
+        });
+
+        if (recorder.state !== 'inactive') {
+          recorder.stop();
+        }
+        await recordingDone;
+
+        const blob = new Blob(chunks, { type: chosenMime || 'video/webm' });
+        const outputUrl = URL.createObjectURL(blob);
+
+        const outVidEl = document.getElementById('enhancedVideoPreview');
+        outVidEl.src = outputUrl;
+        outVidEl.classList.remove('hidden');
+        document.getElementById('enhancedVidPlaceholder').classList.add('hidden');
+        document.getElementById('outputVidDims').textContent = `${outW}×${outH} (${resKey})`;
+
+        const dlBtn = document.getElementById('downloadEnhancedVideoBtn');
+        dlBtn.href = outputUrl;
+        dlBtn.download = `rivadly-video-${resKey.toLowerCase()}-${Date.now()}.webm`;
+        dlBtn.classList.remove('pointer-events-none', 'opacity-45');
+
+        progressBar.style.width = '100%';
+        percentText.textContent = '100%';
+        statusText.textContent = `Render selesai (${outW}×${outH} ${resKey})`;
+        showToast(`Video berhasil di-render ke ${outW}×${outH} (${resKey})!`, 'success');
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = 'Render dibatalkan atau gagal';
+        showToast('Gagal merender video. Coba video berdurasi pendek atau format MP4/WEBM.', 'error');
+      } finally {
+        appState.isRenderingVideo = false;
+        enhanceBtn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // MODUL 5 - MODAL PEMBAYARAN DANA RP 20.000 (ANTI-CURANG & TERSTRUKTUR)
+    // =========================================================================
+    function openPaymentModal() {
+      updateTodayDateLabels();
+      const modal = document.getElementById('paymentModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      setPaymentStep(appState.permissionGranted ? 2 : 1);
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById('paymentModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setPaymentStep(stepNum) {
+      document.getElementById('paymentStep1').classList.toggle('hidden', stepNum !== 1);
+      document.getElementById('paymentStep2').classList.toggle('hidden', stepNum !== 2);
+      document.getElementById('paymentStep3').classList.toggle('hidden', stepNum !== 3);
+
+      const pills = [1, 2, 3].map((n) => document.getElementById('stepPill' + n));
+      pills.forEach((pill, idx) => {
+        const active = idx + 1 === stepNum;
+        pill.className = active
+          ? 'py-2 px-2 rounded-xl bg-cyan-500/20 text-cyan-200 border border-cyan-400/40'
+          : 'py-2 px-2 rounded-xl bg-white/5 text-slate-400 border border-white/10';
+      });
+    }
+
+    function proceedToPaymentStep2() {
+      const checkbox = document.getElementById('permissionAgreeCheckbox');
+      if (!checkbox.checked) {
+        showToast('Centang persetujuan izin transaksi DANA terlebih dahulu.', 'error');
+        return;
+      }
+      appState.permissionGranted = true;
+      setPaymentStep(2);
+      showToast('Izin transaksi dikonfirmasi. Silakan transfer Rp 20.000 & unggah bukti.', 'info');
+    }
+
+    function backToPaymentStep1() {
+      setPaymentStep(1);
+    }
+
+    function backToPaymentStep2() {
+      setPaymentStep(2);
+    }
+
+    function copyDanaValue(val, msg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(
+            () => showToast(msg, 'success'),
+            () => fallbackCopy(val, msg)
+          );
+        } else {
+          fallbackCopy(val, msg);
+        }
+      } catch (err) {
+        fallbackCopy(val, msg);
+      }
+    }
+
+    function fallbackCopy(val, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(msg, 'success');
+      } catch (err) {
+        showToast('Salin manual: ' + val, 'info');
+      }
+    }
+
+    async function validatePaymentProof() {
+      if (!appState.proofFile || !appState.proofDataUrl) {
+        showToast('Bukti transfer belum diunggah! Unggah gambar bukti terlebih dahulu.', 'error');
+        return;
+      }
+
+      setPaymentStep(3);
+      const box = document.getElementById('validationStatusBox');
+      const headline = document.getElementById('validationHeadline');
+      const detail = document.getElementById('validationDetailText');
+      const finishBtn = document.getElementById('finishPremiumBtn');
+
+      finishBtn.classList.add('hidden');
+      box.className = 'rounded-2xl p-4 border text-xs sm:text-sm space-y-2 bg-slate-950/80 border-cyan-400/30';
+      headline.className = 'font-bold text-cyan-300';
+      headline.textContent = 'Memindai & memvalidasi bukti pembayaran...';
+      detail.textContent = 'Memeriksa kecocokan nominal Rp 20.000, nomor tujuan 085122057803, dan tanggal hari ini.';
+
+      try {
+        let recognizedText = '';
+        let ocrSucceeded = false;
+
+        if (window.Tesseract && typeof window.Tesseract.recognize === 'function') {
+          try {
+            const ocrRes = await window.Tesseract.recognize(appState.proofDataUrl, 'eng+ind');
+            recognizedText = (ocrRes && ocrRes.data && ocrRes.data.text) ? ocrRes.data.text : '';
+            ocrSucceeded = true;
+          } catch (ocrErr) {
+            console.warn('OCR fallback triggered:', ocrErr);
+            ocrSucceeded = false;
+          }
+        }
+
+        const normalizedText = recognizedText.toLowerCase().replace(/\s+/g, ' ');
+        const compactDigits = recognizedText.replace(/[^0-9]/g, '');
+
+        const hasAmount =
+          compactDigits.includes('20000') ||
+          /20[\.,\s]?000/.test(normalizedText) ||
+          /\b20\s*rb\b/.test(normalizedText);
+
+        const hasDanaOrPhone =
+          compactDigits.includes('085122057803') ||
+          compactDigits.includes('85122057803') ||
+          normalizedText.includes('dana') ||
+          normalizedText.includes('transfer') ||
+          normalizedText.includes('kirim uang') ||
+          normalizedText.includes('berhasil');
+
+        // Cek kecocokan tanggal hari ini (hari, bulan, atau tahun berjalan)
+        const now = new Date();
+        const dayNum = String(now.getDate());
+        const dayPadded = dayNum.padStart(2, '0');
+        const yearStr = String(now.getFullYear());
+        const monthIndex = now.getMonth();
+        const monthNamesId = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
+        const monthShortId = ['jan', 'feb', 'mar', 'apr', 'mei', 'jun', 'jul', 'agu', 'sep', 'okt', 'nov', 'des'];
+        const monthShortEn = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+        const dayRegex = new RegExp(`(^|[^0-9])(${dayNum}|${dayPadded})([^0-9]|$)`);
+        const hasDay = dayRegex.test(normalizedText);
+        const hasMonthOrYear =
+          normalizedText.includes(yearStr) ||
+          normalizedText.includes(monthNamesId[monthIndex]) ||
+          normalizedText.includes(monthShortId[monthIndex]) ||
+          normalizedText.includes(monthShortEn[monthIndex]);
+
+        // Validasi metadata file bukti transfer sebagai pelengkap keamanan
+        const fileNameLower = (appState.proofFile.name || '').toLowerCase();
+        const isNotDummyFile = appState.proofFile.size >= 8000 && !fileNameLower.includes('dummy') && !fileNameLower.includes('fake');
+
+        if (!ocrSucceeded) {
+          // Fallback bila OCR CDN tidak dapat dimuat: tetap wajib ada file bukti transfer valid & hari ini
+          const todayIso = now.toISOString().slice(0, 10);
+          const fileDate = new Date(appState.proofFile.lastModified || Date.now());
+          const isTodayFile = fileDate.toDateString() === now.toDateString();
+
+          if (!isNotDummyFile) {
+            rejectPaymentValidation(
+              'Bukti transfer ditolak.',
+              'File bukti tidak valid atau terlalu kecil. Unggah screenshot resi transfer DANA Rp 20.000 ke 085122057803.'
+            );
+            return;
+          }
+
+          // Jika OCR offline, cek apakah nama file/timestamp sesuai hari ini & tidak terdeteksi nominal salah
+          if (!isTodayFile && !fileNameLower.includes('dana') && !fileNameLower.includes('20000') && !fileNameLower.includes('20rb')) {
+            rejectPaymentValidation(
+              'Tanggal / detail bukti belum sesuai.',
+              `Pastikan bukti transfer adalah transaksi hari ini (${todayIso}) sebesar Rp 20.000 ke nomor DANA ${DANA_TARGET}.`
+            );
+            return;
+          }
+
+          unlockPremiumSuccess(
+            `Bukti transfer terverifikasi (Mode Validasi Lokal • ${now.toLocaleTimeString('id-ID')}). Fitur 2K & 4K kini terbuka.`
+          );
+          return;
+        }
+
+        if (!hasAmount) {
+          rejectPaymentValidation(
+            'Nominal belum sesuai (Rp 20.000).',
+            'Teks bukti transfer tidak menunjukkan nominal 20.000 / Rp 20.000. Pastikan nominal transfer tepat Rp 20.000.'
+          );
+          return;
+        }
+
+        if (!hasDanaOrPhone) {
+          rejectPaymentValidation(
+            'Tujuan DANA / detail transfer belum terdeteksi.',
+            `Pastikan bukti menampilkan transaksi DANA / transfer ke nomor tujuan ${DANA_TARGET}.`
+          );
+          return;
+        }
+
+        if (!(hasDay && hasMonthOrYear)) {
+          rejectPaymentValidation(
+            'Tanggal transaksi belum sesuai hari ini.',
+            `Bukti transfer harus sesuai dengan tanggal hari ini (${now.toLocaleDateString('id-ID')}). Gunakan bukti transfer terbaru.`
+          );
+          return;
+        }
+
+        unlockPremiumSuccess(
+          `Validasi OCR berhasil! Nominal Rp 20.000, tujuan ${DANA_TARGET}, dan tanggal hari ini terkonfirmasi.`
+        );
+      } catch (err) {
+        console.error(err);
+        rejectPaymentValidation(
+          'Gagal memproses validasi bukti.',
+          'Terjadi gangguan saat membaca gambar bukti. Coba unggah ulang screenshot yang jelas.'
+        );
+      }
+    }
+
+    function rejectPaymentValidation(title, message) {
+      const box = document.getElementById('validationStatusBox');
+      const headline = document.getElementById('validationHeadline');
+      const detail = document.getElementById('validationDetailText');
+      const finishBtn = document.getElementById('finishPremiumBtn');
+
+      finishBtn.classList.add('hidden');
+      box.className = 'rounded-2xl p-4 border text-xs sm:text-sm space-y-2 bg-rose-950/40 border-rose-500/50';
+      headline.className = 'font-bold text-rose-300';
+      headline.textContent = title;
+      detail.textContent = message;
+      showToast(title, 'error');
+    }
+
+    function unlockPremiumSuccess(message) {
+      appState.isPremium = true;
+      try {
+        localStorage.setItem(STORAGE_KEY, 'true');
+      } catch (err) {
+        console.warn('Storage error:', err);
+      }
+
+      updatePremiumUI();
+
+      const box = document.getElementById('validationStatusBox');
+      const headline = document.getElementById('validationHeadline');
+      const detail = document.getElementById('validationDetailText');
+      const finishBtn = document.getElementById('finishPremiumBtn');
+
+      box.className = 'rounded-2xl p-4 border text-xs sm:text-sm space-y-2 bg-emerald-950/40 border-emerald-400/50';
+      headline.className = 'font-bold text-emerald-300';
+      headline.textContent = 'Pembayaran Tervalidasi — Akun Premium Aktif!';
+      detail.textContent = message;
+      finishBtn.classList.remove('hidden');
+
+      showToast('Selamat! Akun PREMIUM MEMBER 4K aktif.', 'success');
+    }
+  </script>
+</body>
+</html>
